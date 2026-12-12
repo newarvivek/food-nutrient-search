@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artscape Gallery</title>
-<meta name="claude:search" content="A website for Artscape Gallery, an international contemporary art gallery. It opens on a full-screen interactive 3D sculpture with floating framed artworks, then shows current exhibitions, a filterable collection, represented artists and six city locations with live local times. Black, white and ultramarine blue with a fashion-magazine serif, like a luxury gallery or museum homepage.">
+<meta name="claude:search" content="A website for Artscape Gallery, an international contemporary art gallery. It opens on a full-screen interactive 3D sculpture with floating framed artworks, then shows current exhibitions, a filterable collection of randomly generated artworks that changes on every visit, represented artists and six city locations with live local times. Black, white and ultramarine blue with a fashion-magazine serif, like a luxury gallery or museum homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -271,11 +271,13 @@ dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
   <div class="head">
    <div>
     <h2>The collection</h2>
+    <p style="margin-top:14px;color:var(--mute);max-width:44ch">New works arrive on every visit.</p>
     <p class="note" style="margin-top:14px">Artists, works and exhibitions on this page are sample content.</p>
    </div>
    <div class="chips" id="chips" role="group" aria-label="Filter by medium"></div>
   </div>
   <div class="grid" id="grid"></div>
+  <div style="display:flex;justify-content:center;margin-top:clamp(40px,5vw,64px)"><button class="btn" type="button" id="more"><span>Show more works</span></button></div>
  </div>
 </section>
 
@@ -360,7 +362,13 @@ const P={
  rose:['#f3e1dc','#c97b84','#7d2e46','#2d2a32'],
  gold:['#0f0f12','#d9b26f','#5a4a2f','#efe6d4'],
  mint:['#dfe9e2','#1f6f5c','#e85d4a','#152a26'],
- night:['#0a0c1c','#3b4bff','#a8b4ff','#ff6a3d']
+ night:['#0a0c1c','#3b4bff','#a8b4ff','#ff6a3d'],
+ lemon:['#f6f1e1','#f2c12e','#222222','#e4572e'],
+ moss:['#1c211b','#7a8f5b','#d9cba3','#c4572c'],
+ coral:['#fde8e0','#ff6f59','#254441','#43aa8b'],
+ slate:['#22252b','#e9e5dc','#7f8a99','#e0b64a'],
+ lilac:['#efeaf6','#6a4c93','#ff595e','#1982c4'],
+ terra:['#efe3d3','#a23b2a','#2e4057','#d8a31a']
 };
 const works=[
  {id:1,t:'Daylight, Kyoto IV',a:'Kenji Morimoto',c:'Painting',y:2026,m:'Oil and wax on linen',s:'200 × 160 cm',city:'London',pr:'Enquire',st:'field',p:P.gold,seed:11},
@@ -439,6 +447,30 @@ function art(st,p,seed,ratio){
   <ellipse cx="200" cy="${H*.8}" rx="120" ry="14" fill="#000" opacity=".18"/>
   <rect x="110" y="${H*.66}" width="180" height="${H*.14}" fill="url(#${id}c)"/><rect x="110" y="${H*.66}" width="180" height="6" fill="#fff"/>
   <path d="M200 ${H*.16} C 290 ${H*.2}, 280 ${H*.44}, 230 ${H*.5} C 300 ${H*.56}, 280 ${H*.66}, 200 ${H*.66} C 120 ${H*.66}, 100 ${H*.56}, 170 ${H*.5} C 120 ${H*.44}, 110 ${H*.2}, 200 ${H*.16} Z" fill="url(#${id}a)"/>`;
+ }else if(st==='wave'){
+  for(let i=0;i<7;i++){const y=H*(.25+i*.11),a=n(20,60),f=n(.008,.025),ph=n(0,6);let d=`M0 ${H}L0 ${y}`;for(let x=0;x<=400;x+=10)d+=`L${x} ${(y+Math.sin(x*f+ +ph)*a).toFixed(1)}`;g+=`<path d="${d}L400 ${H}Z" fill="${p[1+i%3]}" opacity="${(.55+i*.06).toFixed(2)}"/>`}
+  g+=`<circle cx="${n(80,320)}" cy="${H*.17}" r="${n(22,46)}" fill="${p[3]}"/>`;
+ }else if(st==='mosaic'){
+  const c=4,sz=400/c,rows=Math.ceil(H/sz);
+  for(let y=0;y<rows;y++)for(let x=0;x<c;x++){const X=x*sz,Y=y*sz,k=Math.floor(R()*4),col=p[1+Math.floor(R()*3)],q=Math.floor(R()*4);
+   g+=`<rect x="${X}" y="${Y}" width="${sz}" height="${sz}" fill="${R()>.5?p[0]:col}"/>`;
+   if(k===0)g+=`<circle cx="${X+sz/2}" cy="${Y+sz/2}" r="${sz*.36}" fill="${p[1+(q%3)]}"/>`;
+   else if(k===1){const cx=X+(q&1?sz:0),cy=Y+(q&2?sz:0);g+=`<path d="M${cx} ${cy} L${cx+(q&1?-sz:sz)} ${cy} A${sz} ${sz} 0 0 ${q===1||q===2?0:1} ${cx} ${cy+(q&2?-sz:sz)} Z" fill="${p[1+((q+1)%3)]}"/>`}
+   else if(k===2)g+=`<polygon points="${X},${Y+sz} ${X+sz},${Y+sz} ${X+(q&1?sz:0)},${Y}" fill="${p[1+((q+2)%3)]}"/>`;}
+ }else if(st==='face'){
+  const cx=n(180,220);
+  g=`<rect width="${W/2}" height="${H}" fill="${p[3]}" opacity=".35"/>
+  <ellipse cx="${cx}" cy="${H*.48}" rx="110" ry="${H*.3}" fill="${p[1]}"/>
+  <path d="M${cx} ${H*.18} C ${+cx+150} ${H*.3}, ${+cx+120} ${H*.7}, ${cx} ${H*.78} Z" fill="${p[2]}" opacity=".85"/>
+  <ellipse cx="${cx-45}" cy="${H*.42}" rx="22" ry="12" fill="${p[0]}"/><circle cx="${cx-45}" cy="${H*.42}" r="7" fill="${p[3]}"/>
+  <ellipse cx="${+cx+48}" cy="${H*.38}" rx="16" ry="24" fill="${p[0]}"/><circle cx="${+cx+48}" cy="${H*.39}" r="7" fill="${p[1]}"/>
+  <path d="M${cx} ${H*.42} L${cx-22} ${H*.58} L${+cx+6} ${H*.6}" fill="none" stroke="${p[0]}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M${cx-40} ${H*.67} Q ${cx} ${H*.72} ${+cx+38} ${H*.65}" fill="none" stroke="${p[3]}" stroke-width="9" stroke-linecap="round"/>
+  <rect x="${cx-60}" y="${H*.78}" width="120" height="${H*.22}" fill="${p[2]}"/>`;
+ }else if(st==='brush'){
+  for(let i=0;i<14;i++){const x=n(-20,300),y=n(30,H-40),l=n(80,260),w=n(10,46);g+=`<path d="M${x} ${y} q ${l/2} ${n(-60,60)} ${l} ${n(-30,30)}" fill="none" stroke="${p[1+i%3]}" stroke-width="${w}" stroke-linecap="round" opacity="${(.6+R()*.4).toFixed(2)}"/>`}
+ }else if(st==='arch'){
+  for(let i=0;i<6;i++){const w=320-i*48,x=200-w/2,top=H*.12+i*30;g+=`<path d="M${x} ${H} L${x} ${top+w/2} A${w/2} ${w/2} 0 0 1 ${x+w} ${top+w/2} L${x+w} ${H} Z" fill="${p[i%4]}"/>`}
  }
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W*2}" height="${H*2}" preserveAspectRatio="xMidYMid slice" role="img"><rect width="${W}" height="${H}" fill="${p[0]}"/>${g}</svg>`;
 }
@@ -451,13 +483,29 @@ $('#trio').innerHTML=exhib.map(e=>{const w=works.find(x=>x.id===e.w);return `<a 
 $('#figs').innerHTML=[[locs.length,'gallery spaces'],[artists.length,'represented artists'],[exhib.length+1,'exhibitions this season']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
 const cities=locs.map(l=>`<span>${l[0]}</span>`).join('');$('#mq').innerHTML=cities;$('#mq2').innerHTML=cities;
 
-const cats=['All',...new Set(works.map(w=>w.c))];
+/* random artworks: new pieces are generated on every visit */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ADJ=['Silent','Quiet','Burning','Midnight','Borrowed','Electric','Tender','Hollow','Golden','Distant','Restless','Folded','Salt','Paper','Velvet','Blue','Northern','Liquid','Second','Ancient'];
+const NOUN=['Horizon','Garden','Archive','Window','Tide','Orbit','Mirror','Harbour','Theorem','Season','Monument','Rhythm','Bloom','Atlas','Echo','Meridian','Portrait','Weather','Threshold','Choir'];
+const STYLE={field:'Painting',orbit:'Painting',wave:'Painting',face:'Painting',brush:'Painting',arch:'Works on paper',mosaic:'Works on paper',shard:'Digital',lines:'Digital',sun:'Photography',form:'Sculpture'};
+const MED={Painting:['Oil on linen','Acrylic on canvas','Oil and wax on panel','Tempera on linen'],'Works on paper':['Gouache on cotton paper','Screenprint, edition of 30','Collage and ink on paper'],Digital:['Generative work, edition of 8','Real-time animation, edition of 6'],Photography:['Archival pigment print, edition of 5','C-type print, edition of 3'],Sculpture:['Carrara marble','Patinated bronze','Polished stainless steel']};
+const SIZE={Painting:()=>`${pick([120,140,160,180,200])} × ${pick([90,100,120,140])} cm`,'Works on paper':()=>`${pick([56,70,76])} × ${pick([42,50,56])} cm`,Digital:()=>'Display, variable',Photography:()=>`${pick([80,100,120])} × ${pick([64,80,96])} cm`,Sculpture:()=>`${pick([60,90,140])} × ${pick([40,60])} × ${pick([40,60])} cm`};
+let nextId=1000;
+function randomWork(){
+ const st=pick(Object.keys(STYLE)),c=STYLE[st],a=pick(artists);
+ const t=Math.random()<.3?`${pick(NOUN)} No. ${Math.ceil(Math.random()*24)}`:`${pick(ADJ)} ${pick(NOUN)}`;
+ return {id:nextId++,t,a:a[0],c,y:pick([2023,2024,2025,2026]),m:pick(MED[c]),s:SIZE[c](),city:pick(locs)[0],pr:Math.random()<.15?'Sold':'Enquire',st,p:pick(Object.values(P)),seed:Math.floor(Math.random()*1e6)+1};
+}
+const more=n=>{for(let i=0;i<n;i++)works.push(randomWork())};
+more(8);
+const cats=['All','Painting','Sculpture','Photography','Digital','Works on paper'];
 let cat='All';
 function drawGrid(){
  $('#chips').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
  $('#grid').innerHTML=works.filter(w=>cat==='All'||w.c===cat).map(w=>`<button class="work" type="button" data-id="${w.id}" aria-label="${esc(w.t)} by ${esc(w.a)}"><div class="frame">${art(w.st,w.p,w.seed)}</div><div class="cap"><h3>${esc(w.t)}</h3><p>${esc(w.a)}, ${w.y} · ${esc(w.c)}</p><div class="p"><span>${esc(w.city)}</span><span>${w.pr}</span></div></div></button>`).join('');
 }
 drawGrid();
+$('#more').addEventListener('click',()=>{more(8);drawGrid()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;drawGrid()});
 
 $('#rail').innerHTML=artists.map((a,i)=>`<article class="art"><div class="pic">${art(a[3],a[2],a[4]+5)}<span>${String.fromCharCode(65+i)}</span></div><h3>${a[0]}</h3><p>${a[1]}</p></article>`).join('');
@@ -536,7 +584,7 @@ function hero(){
  // floating framed artworks
  const orbit=new THREE.Group();world.add(orbit);
  const loader=new THREE.TextureLoader(),frames=[];
- const picks=[works[1],works[5],works[4],works[0],works[6],works[7]];
+ const picks=[...works].sort(()=>Math.random()-.5).filter(w=>w.st!=='form').slice(0,6);
  picks.forEach((w,i)=>{
   const g=new THREE.Group(),a=i/picks.length*Math.PI*2,rad=4.4;
   const back=new THREE.Mesh(new THREE.BoxGeometry(1.36,1.66,.06),new THREE.MeshStandardMaterial({color:0x111114,roughness:.4,metalness:.3}));
