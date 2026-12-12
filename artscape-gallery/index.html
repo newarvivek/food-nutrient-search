@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artscape Gallery</title>
+<meta name="claude:search" content="A website for Artscape Gallery, an international contemporary art gallery. It opens on a full-screen interactive 3D sculpture with floating framed artworks, then shows current exhibitions, a filterable collection, represented artists and six city locations with live local times. Black, white and ultramarine blue with a fashion-magazine serif, like a luxury gallery or museum homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#0c0c0e);--ink:light-dark(#111114,#f1efeb);--mute:light-dark(#5b5b63,#a4a2a9);--line:light-dark(#e3e1dc,#26262b);--alt:light-dark(#f1efea,#141417);--mat:light-dark(#ffffff,#1b1b1f);--blue:light-dark(#1a37e6,#6d86ff);--klein:#1a37e6;--night:#08080a;--serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--sans:Manrope,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.01em}
+h3{font-size:clamp(22px,2.2vw,28px)}
+em{font-style:italic}
+p{margin:0}
+.band{padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(36px,5vw,64px)}
+.head p{max-width:46ch;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;text-decoration:none;font-weight:600;font-size:15px;cursor:pointer;transition:background .25s,color .25s}
+.btn.solid{background:#f4f2ee;color:#0b0b0d;border-color:#f4f2ee}
+.btn.solid:hover{background:var(--klein);border-color:var(--klein);color:#fff}
+.btn:hover{background:currentColor}
+.btn:hover span{color:var(--night)}
+.link{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.note{font-size:13px;color:var(--mute)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;height:72px;padding-inline:max(5vw,16px);color:#f4f2ee;transition:background .35s,color .35s,box-shadow .35s}
+nav.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;font-family:var(--serif);font-size:24px;white-space:nowrap}
+.logo i{font-size:.8em}
+nav ul{display:flex;gap:30px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-size:15px;font-weight:500;opacity:.85}
+nav ul a:hover{opacity:1}
+.lang{display:flex;gap:2px}
+.lang button{background:none;border:0;color:inherit;min-height:44px;min-width:36px;padding:0 6px;font-size:13px;font-weight:600;opacity:.5;cursor:pointer}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
+#menu{display:none;margin-left:auto;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+#menu span{display:block;height:1.5px;background:currentColor;margin:7px 8px}
+@media(max-width:960px){
+ nav ul{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:var(--bg);color:var(--ink);padding:8px max(5vw,16px) 24px;box-shadow:0 1px 0 var(--line);display:none}
+ nav ul.open{display:flex}
+ nav ul a{display:block;padding:14px 0;font-family:var(--serif);font-size:26px;border-bottom:1px solid var(--line)}
+ #menu{display:block}
+ .lang{margin-left:auto}
+ .lang+#menu{margin-left:0}
+}
+@media(max-width:520px){.lang button:nth-child(n+4){display:none}.logo{font-size:21px}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1000px;background:radial-gradient(120% 90% at 70% 40%,#1a1b24 0%,#0b0b0f 55%,var(--night) 100%);color:#f4f2ee;overflow:hidden;isolation:isolate}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(8,8,10,.85));z-index:-1;pointer-events:none}
+.hero-in{position:absolute;inset:auto 0 0;padding:0 max(5vw,16px) clamp(32px,6vh,64px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;max-width:1440px;margin-inline:auto}
+.hero h1{font-size:clamp(56px,11vw,168px);line-height:.9;letter-spacing:-.02em;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+.hero .tag{text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.hero h1 em{display:block;padding-left:.55em}
+.hero .tag{font-size:clamp(17px,1.5vw,20px);max-width:34ch;margin:28px 0 30px;color:#d9d7d2}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.now{justify-self:end;max-width:320px;border-top:1px solid rgba(255,255,255,.3);padding-top:18px;font-size:15px;color:#cfcdc8}
+.now b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:26px;color:#fff;line-height:1.15;margin:6px 0 4px}
+.now .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5cf09a;margin-right:8px;vertical-align:1px}
+@media(max-width:800px){.hero-in{grid-template-columns:1fr}.now{justify-self:start}}
+
+/* marquee */
+.marq{background:var(--klein);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0;font-family:var(--serif);font-size:clamp(22px,2.6vw,34px)}
+.marq div{display:inline-flex;gap:56px;padding-right:56px;animation:mq 38s linear infinite}
+.marq span::after{content:"✦";margin-left:56px;font-size:.5em;vertical-align:.4em;opacity:.7}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* exhibitions */
+.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.frame{background:var(--mat);padding:clamp(14px,2.2vw,28px);box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.06)}
+.frame svg{width:100%;height:auto;aspect-ratio:4/5}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin-bottom:18px}
+.meta b{color:var(--blue);font-weight:600}
+.feat h3{font-size:clamp(40px,5vw,72px);margin-bottom:12px}
+.feat .by{font-family:var(--serif);font-style:italic;font-size:24px;margin-bottom:22px}
+.feat p.d{color:var(--mute);max-width:52ch;margin-bottom:30px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(56px,7vw,96px)}
+.ex{display:flex;flex-direction:column;gap:14px;text-decoration:none}
+.ex .frame{padding:12px;transition:transform .5s}
+.ex:hover .frame{transform:translateY(-6px)}
+.ex .frame svg{aspect-ratio:5/4}
+.ex .meta{margin:4px 0 0}
+.ex h3 em{display:block;font-size:.72em;margin-top:6px;color:var(--mute)}
+@media(max-width:860px){.feat,.trio{grid-template-columns:1fr}}
+
+/* collection */
+#collection{background:var(--alt)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(28px,3.5vw,48px) clamp(20px,2.5vw,36px)}
+.work{all:unset;display:flex;flex-direction:column;gap:16px;cursor:pointer}
+.work .frame{padding:14px;transition:transform .45s,box-shadow .45s}
+.work:hover .frame{transform:translateY(-6px);box-shadow:0 40px 70px -30px rgba(0,0,0,.45)}
+.work:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+.cap h3{font-size:22px;font-style:italic}
+.cap p{font-size:14px;color:var(--mute);margin-top:4px}
+.cap .p{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--ink);font-weight:600;border-top:1px solid var(--line);padding-top:10px}
+.cap .p span:last-child{color:var(--blue)}
+
+/* statement */
+.state{background:var(--night);color:#f1efeb}
+.state blockquote{margin:0;font-family:var(--serif);font-size:clamp(30px,4.4vw,60px);line-height:1.12;max-width:22ch}
+.state blockquote em{color:#8c9dff}
+.state .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;align-items:end}
+.state p{color:#b9b7b2;max-width:40ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(48px,6vw,80px);border-top:1px solid #2a2a30;padding-top:28px;grid-column:1/-1}
+.figs b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,84px);line-height:1;color:#fff}
+.figs span{color:#b9b7b2;font-size:15px}
+@media(max-width:800px){.state .wrap{grid-template-columns:1fr}}
+
+/* artists */
+.ctl{display:flex;gap:10px}
+.ctl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.ctl button:hover{background:var(--ink);color:var(--bg)}
+.rail{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin}
+.art{flex:0 0 clamp(240px,26vw,320px);scroll-snap-align:start}
+.art .pic{aspect-ratio:3/4;overflow:hidden;margin-bottom:16px;position:relative}
+.art .pic svg{width:100%;height:100%;transition:transform .8s}
+.art:hover .pic svg{transform:scale(1.05)}
+.art .pic span{position:absolute;left:14px;bottom:12px;font-family:var(--serif);font-size:64px;line-height:1;color:#fff;mix-blend-mode:difference}
+.art h3{font-size:26px}
+.art p{color:var(--mute);font-size:14px;margin-top:4px}
+
+/* locations */
+#visit{background:var(--alt)}
+.locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.loc{padding:28px 24px 30px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.loc:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.loc h3{font-size:clamp(30px,3vw,40px)}
+.loc .t{font-family:var(--serif);font-size:22px;font-variant-numeric:tabular-nums;margin-top:14px}
+.loc .s{font-size:14px;font-weight:600}
+.loc .s.o{color:var(--blue)}
+.loc .s.c{color:var(--mute)}
+.loc p{color:var(--mute);font-size:15px}
+@media(max-width:860px){.locs{grid-template-columns:repeat(2,minmax(0,1fr))}.loc:not(:nth-child(3n+1)){padding-left:0;border-left:0}.loc:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}}
+@media(max-width:480px){.locs{grid-template-columns:1fr}.loc:nth-child(2n){padding-left:0;border-left:0}}
+
+/* newsletter */
+.news{background:var(--klein);color:#fff}
+.news .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.news h2{font-size:clamp(38px,5.5vw,76px)}
+.news p{color:#dfe4ff;margin-top:18px;max-width:42ch}
+form.sub{display:flex;flex-wrap:wrap;gap:10px;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:10px}
+form.sub input{flex:1 1 200px;min-height:52px;background:none;border:0;color:#fff;font-size:18px;outline:none}
+form.sub input::placeholder{color:#c9d1ff}
+form.sub .btn{background:#fff;color:var(--klein);border-color:#fff}
+form.sub .btn:hover{background:var(--night);border-color:var(--night);color:#fff}
+.ok{min-height:24px;margin-top:12px;font-size:15px;color:#fff}
+@media(max-width:800px){.news .wrap{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--night);color:#cfcdc8;padding:clamp(56px,7vw,96px) max(5vw,16px) 32px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:36px}
+footer .big{font-family:var(--serif);font-size:clamp(48px,8vw,120px);line-height:.9;color:#fff;grid-column:1/-1;margin-bottom:24px}
+footer .big em{color:#8c9dff}
+footer h4{margin:0 0 12px;font-size:14px;color:#fff;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #26262b;padding-top:24px;margin-top:24px;font-size:13px;color:#8e8c93}
+@media(max-width:800px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap>div:first-of-type{grid-column:1/-1}}
+
+/* dialog */
+dialog{border:0;padding:0;max-width:min(1040px,calc(100vw - 32px));width:100%;max-height:calc(100svh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dl .l{background:var(--alt);padding:clamp(20px,4vw,48px);display:grid;place-items:center}
+.dl .l .frame{width:100%;max-width:400px}
+.dl .r{padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;gap:14px;position:relative}
+.dl h3{font-size:clamp(32px,3.6vw,48px);font-style:italic}
+.dl .by{font-family:var(--serif);font-size:22px}
+.dl dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:10px 0;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+.dl dt{color:var(--mute)}
+.dl dd{margin:0}
+.dl form{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.dl input{flex:1 1 180px;min-height:48px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font-size:16px;border-radius:999px}
+.dl .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dl .go:hover{background:var(--klein);border-color:var(--klein);color:#fff}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}
+@media(max-width:760px){.dl{grid-template-columns:1fr}.dl .l .frame{max-width:260px}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+ <a class="logo" href="#top">Artscape <i>Gallery</i></a>
+ <ul id="links">
+  <li><a href="#exhibitions" data-i="ex">Exhibitions</a></li>
+  <li><a href="#collection" data-i="co">Collection</a></li>
+  <li><a href="#artists" data-i="ar">Artists</a></li>
+  <li><a href="#visit" data-i="vi">Visit</a></li>
+ </ul>
+ <div class="lang" id="lang" aria-label="Language">
+  <button type="button" data-l="en" aria-pressed="true">EN</button>
+  <button type="button" data-l="fr" aria-pressed="false">FR</button>
+  <button type="button" data-l="zh" aria-pressed="false">中文</button>
+  <button type="button" data-l="ja" aria-pressed="false">日本語</button>
+  <button type="button" data-l="ar" aria-pressed="false">عربي</button>
+ </div>
+ <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+</nav>
+
+<header class="hero" id="top">
+ <canvas id="gl" aria-label="Interactive 3D sculpture surrounded by floating framed artworks"></canvas>
+ <div class="hero-in">
+  <div>
+   <h1>Artscape<em>Gallery</em></h1>
+   <p class="tag" data-i="tag">Contemporary art, shown in six cities across the world.</p>
+   <div class="row">
+    <a class="btn solid" href="#exhibitions" data-i="cta">View exhibitions</a>
+    <a class="btn" href="#collection"><span data-i="cta2">Explore the collection</span></a>
+   </div>
+  </div>
+  <a class="now" href="#exhibitions" style="text-decoration:none">
+   <span><i class="dot"></i>Now on view · London, Mayfair</span>
+   <b>The Weight of Light</b>
+   Kenji Morimoto · until 31 January 2027
+  </a>
+ </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div><div id="mq2"></div></div>
+
+<section class="band" id="exhibitions">
+ <div class="wrap">
+  <div class="head">
+   <h2>Exhibitions</h2>
+   <p>Four programmes this season, from a meditation on light in London to a desert archive opening in Dubai.</p>
+  </div>
+  <div class="feat">
+   <div class="frame" id="featArt"></div>
+   <div>
+    <div class="meta"><b>Now on view</b><span>London, Mayfair</span><span>14 Nov 2026 – 31 Jan 2027</span></div>
+    <h3>The Weight of Light</h3>
+    <p class="by">Kenji Morimoto</p>
+    <p class="d">Large-scale canvases built from hundreds of translucent layers of pigment. Morimoto’s first solo exhibition in Europe traces the slow passage of daylight across a single studio wall in Kyoto over the course of a year.</p>
+    <a class="link" href="#collection">See works from the exhibition →</a>
+   </div>
+  </div>
+  <div class="trio" id="trio"></div>
+ </div>
+</section>
+
+<section class="band state">
+ <div class="wrap">
+  <blockquote>A gallery without borders, for art that <em>refuses</em> to stay still.</blockquote>
+  <p>Artscape Gallery represents painters, sculptors and image-makers from four continents, presenting their work in purpose-built spaces from London to Tokyo, and to collectors and institutions worldwide.</p>
+  <div class="figs" id="figs"></div>
+ </div>
+</section>
+
+<section class="band" id="collection">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h2>The collection</h2>
+    <p class="note" style="margin-top:14px">Artists, works and exhibitions on this page are sample content.</p>
+   </div>
+   <div class="chips" id="chips" role="group" aria-label="Filter by medium"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band" id="artists">
+ <div class="wrap">
+  <div class="head">
+   <h2>Artists</h2>
+   <div class="ctl"><button type="button" id="prev" aria-label="Previous artists">←</button><button type="button" id="next" aria-label="Next artists">→</button></div>
+  </div>
+  <div class="rail" id="rail"></div>
+ </div>
+</section>
+
+<section class="band" id="visit">
+ <div class="wrap">
+  <div class="head">
+   <h2>Six cities, one gallery</h2>
+   <p>Open Tuesday to Saturday, 10:00 – 18:00 local time. Admission is always free.</p>
+  </div>
+  <div class="locs" id="locs"></div>
+ </div>
+</section>
+
+<section class="band news">
+ <div class="wrap">
+  <div>
+   <h2>Private views,<br><em>first.</em></h2>
+   <p>Receive invitations to openings, artist talks and early previews of new works before they are released to the public.</p>
+  </div>
+  <div>
+   <form class="sub" id="sub">
+    <label for="email" style="position:absolute;left:-9999px">Email address</label>
+    <input id="email" type="email" required placeholder="Your email address" autocomplete="email">
+    <button class="btn" type="submit">Subscribe</button>
+   </form>
+   <p class="ok" id="ok" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="big">Artscape <em>Gallery</em></div>
+  <div>
+   <p style="max-width:34ch">Contemporary art across London, Paris, New York, Dubai, Hong Kong and Tokyo.</p>
+  </div>
+  <div><h4>Gallery</h4><ul><li><a href="#exhibitions">Exhibitions</a></li><li><a href="#collection">Collection</a></li><li><a href="#artists">Artists</a></li></ul></div>
+  <div><h4>Visit</h4><ul><li><a href="#visit">Locations</a></li><li><a href="#visit">Opening hours</a></li><li><a href="#visit">Accessibility</a></li></ul></div>
+  <div><h4>Follow</h4><ul><li><a href="#top">Instagram</a></li><li><a href="#top">WeChat</a></li><li><a href="#top">Journal</a></li></ul></div>
+  <div class="base"><span>© 2026 Artscape Gallery</span><span>Sample content for design purposes</span></div>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dT">
+ <div class="dl">
+  <div class="l"><div class="frame" id="dA"></div></div>
+  <div class="r">
+   <button class="x" type="button" id="dX" aria-label="Close">×</button>
+   <h3 id="dT"></h3>
+   <p class="by" id="dB"></p>
+   <dl id="dD"></dl>
+   <form id="dF">
+    <label for="dE" style="position:absolute;left:-9999px">Email for enquiry</label>
+    <input id="dE" type="email" required placeholder="Email for enquiries">
+    <button class="btn go" type="submit">Enquire</button>
+   </form>
+   <p class="note" id="dO" aria-live="polite"></p>
+  </div>
+ </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ---------- data (sample) ---------- */
+const P={
+ ember:['#14110f','#c2402b','#e8743b','#2b1d17'],
+ klein:['#eceae4','#1a37e6','#0d1b7a','#f3d9b1'],
+ dusk:['#1d1a2b','#f08a5d','#b83b5e','#f9ed69'],
+ sea:['#e6ebe8','#244b5a','#8fb9a8','#f2b880'],
+ ink:['#f2efe9','#111114','#9a958c','#d4382c'],
+ rose:['#f3e1dc','#c97b84','#7d2e46','#2d2a32'],
+ gold:['#0f0f12','#d9b26f','#5a4a2f','#efe6d4'],
+ mint:['#dfe9e2','#1f6f5c','#e85d4a','#152a26'],
+ night:['#0a0c1c','#3b4bff','#a8b4ff','#ff6a3d']
+};
+const works=[
+ {id:1,t:'Daylight, Kyoto IV',a:'Kenji Morimoto',c:'Painting',y:2026,m:'Oil and wax on linen',s:'200 × 160 cm',city:'London',pr:'Enquire',st:'field',p:P.gold,seed:11},
+ {id:2,t:'Blue Theorem',a:'Inès Laurent',c:'Painting',y:2025,m:'Acrylic on canvas',s:'180 × 140 cm',city:'Paris',pr:'Enquire',st:'orbit',p:P.klein,seed:23},
+ {id:3,t:'Monolith for a Quiet Sea',a:'Elias Lindqvist',c:'Sculpture',y:2026,m:'Carrara marble, patinated bronze',s:'142 × 60 × 60 cm',city:'Tokyo',pr:'Enquire',st:'form',p:P.sea,seed:37},
+ {id:4,t:'Harmattan',a:'Amara Okafor',c:'Painting',y:2024,m:'Oil on canvas',s:'150 × 120 cm',city:'New York',pr:'Sold',st:'field',p:P.ember,seed:41},
+ {id:5,t:'Signal / Noise',a:'Min-seo Park',c:'Digital',y:2026,m:'Generative work, edition of 8',s:'4K display, variable',city:'Hong Kong',pr:'Enquire',st:'lines',p:P.night,seed:53},
+ {id:6,t:'Desert Index 07',a:'Yara Haddad',c:'Photography',y:2025,m:'Archival pigment print, edition of 5',s:'120 × 96 cm',city:'Dubai',pr:'Enquire',st:'sun',p:P.dusk,seed:67},
+ {id:7,t:'Fold in Red',a:'Lena Vogt',c:'Works on paper',y:2025,m:'Gouache and ink on cotton paper',s:'76 × 56 cm',city:'Paris',pr:'Enquire',st:'shard',p:P.ink,seed:71},
+ {id:8,t:'Pulse, Medellín',a:'Sofía Restrepo',c:'Sculpture',y:2026,m:'Polished stainless steel',s:'90 × 90 × 40 cm',city:'New York',pr:'Enquire',st:'form',p:P.rose,seed:83},
+ {id:9,t:'Garden Equation',a:'Sofía Restrepo',c:'Works on paper',y:2024,m:'Screenprint, edition of 30',s:'70 × 50 cm',city:'London',pr:'Enquire',st:'orbit',p:P.mint,seed:97},
+ {id:10,t:'Beirut, 5:42 am',a:'Yara Haddad',c:'Photography',y:2026,m:'Archival pigment print, edition of 5',s:'100 × 80 cm',city:'Dubai',pr:'Enquire',st:'sun',p:P.sea,seed:101},
+ {id:11,t:'Lattice of Hours',a:'Min-seo Park',c:'Digital',y:2025,m:'Real-time animation, edition of 6',s:'Projection, variable',city:'Tokyo',pr:'Enquire',st:'shard',p:P.night,seed:113},
+ {id:12,t:'After Rothko’s Window',a:'Inès Laurent',c:'Painting',y:2026,m:'Oil on linen',s:'210 × 170 cm',city:'Paris',pr:'Enquire',st:'field',p:P.rose,seed:127}
+];
+const artists=[
+ ['Kenji Morimoto','Japan · Painting',P.gold,'field',11],
+ ['Inès Laurent','France · Painting',P.klein,'orbit',23],
+ ['Amara Okafor','Nigeria · Painting',P.ember,'field',41],
+ ['Yara Haddad','Lebanon · Photography',P.dusk,'sun',67],
+ ['Min-seo Park','South Korea · Digital art',P.night,'lines',53],
+ ['Sofía Restrepo','Colombia · Sculpture',P.rose,'form',83],
+ ['Lena Vogt','Germany · Works on paper',P.ink,'shard',71],
+ ['Elias Lindqvist','Sweden · Sculpture',P.sea,'form',37]
+];
+const exhib=[
+ {t:'Chromatic Field',a:'Inès Laurent',city:'Paris, Le Marais',d:'5 Dec 2026 – 22 Feb 2027',k:'Now on view',w:12},
+ {t:'Soft Geometry',a:'Group exhibition',city:'Tokyo, Roppongi',d:'20 Nov 2026 – 14 Feb 2027',k:'Now on view',w:11},
+ {t:'Desert Index',a:'Yara Haddad',city:'Dubai, Alserkal Avenue',d:'Opens 18 Jan 2027',k:'Upcoming',w:6}
+];
+const locs=[
+ ['London','Mayfair','Europe/London'],['Paris','Le Marais','Europe/Paris'],['New York','Chelsea','America/New_York'],
+ ['Dubai','Alserkal Avenue','Asia/Dubai'],['Hong Kong','Central','Asia/Hong_Kong'],['Tokyo','Roppongi','Asia/Tokyo']
+];
+const T={
+ en:['Exhibitions','Collection','Artists','Visit','Contemporary art, shown in six cities across the world.','View exhibitions','Explore the collection'],
+ fr:['Expositions','Collection','Artistes','Visiter','L’art contemporain, présenté dans six villes à travers le monde.','Voir les expositions','Découvrir la collection'],
+ zh:['展览','馆藏','艺术家','参观','当代艺术，呈现于全球六座城市。','查看展览','探索馆藏'],
+ ja:['展覧会','コレクション','アーティスト','来館案内','世界6都市で紹介する現代アート。','展覧会を見る','コレクションを見る'],
+ ar:['المعارض','المجموعة','الفنانون','الزيارة','فن معاصر يُعرض في ست مدن حول العالم.','استعرض المعارض','اكتشف المجموعة']
+};
+const KEYS=['ex','co','ar','vi','tag','cta','cta2'];
+
+/* ---------- generative artworks (SVG) ---------- */
+let uid=0;
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+function art(st,p,seed,ratio){
+ const R=rng(seed*7919+1),id='g'+(uid++),W=400,H=ratio==='w'?320:500;let g='';
+ const n=(a,b)=>(a+R()*(b-a)).toFixed(1);
+ if(st==='field'){
+  const h1=H*.42,h2=H*.14,h3=H*.26;
+  g=`<filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+  <g filter="url(#${id})"><rect x="44" y="${H*.07}" width="312" height="${h1}" fill="${p[1]}"/><rect x="44" y="${H*.07+h1+18}" width="312" height="${h2}" fill="${p[3]}" opacity=".85"/><rect x="44" y="${H*.07+h1+h2+36}" width="312" height="${h3}" fill="${p[2]}"/></g>`;
+ }else if(st==='orbit'){
+  const cx=n(150,250),cy=H*.45;
+  g=`<circle cx="${cx}" cy="${cy}" r="${H*.27}" fill="${p[1]}"/><circle cx="${+cx+60}" cy="${cy-40}" r="${H*.1}" fill="${p[3]}"/>
+  <path d="M40 ${H*.8} A170 170 0 0 1 360 ${H*.8}" fill="none" stroke="${p[2]}" stroke-width="14"/><rect x="40" y="${H*.86}" width="${n(120,240)}" height="10" fill="${p[2]}"/>
+  <circle cx="${n(60,120)}" cy="${H*.14}" r="16" fill="none" stroke="${p[2]}" stroke-width="3"/>`;
+ }else if(st==='lines'){
+  for(let i=0;i<46;i++){const y=H*.08+i*(H*.84/46),a=n(-90,90),b=n(-90,90);g+=`<path d="M-10 ${y} C 130 ${y+ +a}, 270 ${y+ +b}, 410 ${y}" fill="none" stroke="${p[1+i%3]}" stroke-width="${i%7?1.4:3}" opacity="${i%3?.9:.6}"/>`}
+  g+=`<circle cx="${n(120,280)}" cy="${H*.5}" r="${H*.12}" fill="${p[3]}" opacity=".9" style="mix-blend-mode:screen"/>`;
+ }else if(st==='sun'){
+  g=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient></defs>
+  <rect width="${W}" height="${H*.62}" fill="url(#${id})"/><circle cx="${n(150,250)}" cy="${H*.5}" r="${H*.16}" fill="${p[3]}"/>
+  <rect y="${H*.62}" width="${W}" height="${H*.38}" fill="${p[1]}"/>`;
+  for(let i=0;i<9;i++)g+=`<rect x="${n(110,200)}" y="${H*.64+i*H*.035}" width="${n(40,160)}" height="${2+i*.4}" fill="${p[3]}" opacity="${(.8-i*.07).toFixed(2)}"/>`;
+  g+=`<path d="M0 ${H*.62} L${n(60,140)} ${H*.52} L${n(180,240)} ${H*.62} Z" fill="${p[0]}" opacity=".55"/>`;
+ }else if(st==='shard'){
+  for(let i=0;i<9;i++){const x=n(20,320),y=n(20,H-120),s=n(60,180);g+=`<polygon points="${x},${y} ${+x+ +s},${n(+y-30,+y+40)} ${n(+x,+x+ +s)},${+y+ +s}" fill="${p[1+i%3]}" opacity="${i%2?.9:.75}"/>`}
+  g+=`<line x1="30" y1="${H-40}" x2="370" y2="${H-40}" stroke="${p[1]}" stroke-width="2"/>`;
+ }else if(st==='form'){
+  g=`<defs><radialGradient id="${id}a" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></radialGradient>
+  <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[3]}" stop-opacity=".25"/></linearGradient>
+  <linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfcac2"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#${id}b)"/>
+  <ellipse cx="200" cy="${H*.8}" rx="120" ry="14" fill="#000" opacity=".18"/>
+  <rect x="110" y="${H*.66}" width="180" height="${H*.14}" fill="url(#${id}c)"/><rect x="110" y="${H*.66}" width="180" height="6" fill="#fff"/>
+  <path d="M200 ${H*.16} C 290 ${H*.2}, 280 ${H*.44}, 230 ${H*.5} C 300 ${H*.56}, 280 ${H*.66}, 200 ${H*.66} C 120 ${H*.66}, 100 ${H*.56}, 170 ${H*.5} C 120 ${H*.44}, 110 ${H*.2}, 200 ${H*.16} Z" fill="url(#${id}a)"/>`;
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W*2}" height="${H*2}" preserveAspectRatio="xMidYMid slice" role="img"><rect width="${W}" height="${H}" fill="${p[0]}"/>${g}</svg>`;
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+
+/* ---------- render sections ---------- */
+$('#featArt').innerHTML=art('field',P.gold,11);
+$('#trio').innerHTML=exhib.map(e=>{const w=works.find(x=>x.id===e.w);return `<a class="ex" href="#collection"><div class="frame">${art(w.st,w.p,w.seed,'w')}</div><div class="meta"><b>${e.k}</b><span>${e.city}</span></div><h3>${e.t}<em>${e.a}</em></h3><p class="note">${e.d}</p></a>`}).join('');
+$('#figs').innerHTML=[[locs.length,'gallery spaces'],[artists.length,'represented artists'],[exhib.length+1,'exhibitions this season']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+const cities=locs.map(l=>`<span>${l[0]}</span>`).join('');$('#mq').innerHTML=cities;$('#mq2').innerHTML=cities;
+
+const cats=['All',...new Set(works.map(w=>w.c))];
+let cat='All';
+function drawGrid(){
+ $('#chips').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+ $('#grid').innerHTML=works.filter(w=>cat==='All'||w.c===cat).map(w=>`<button class="work" type="button" data-id="${w.id}" aria-label="${esc(w.t)} by ${esc(w.a)}"><div class="frame">${art(w.st,w.p,w.seed)}</div><div class="cap"><h3>${esc(w.t)}</h3><p>${esc(w.a)}, ${w.y} · ${esc(w.c)}</p><div class="p"><span>${esc(w.city)}</span><span>${w.pr}</span></div></div></button>`).join('');
+}
+drawGrid();
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;drawGrid()});
+
+$('#rail').innerHTML=artists.map((a,i)=>`<article class="art"><div class="pic">${art(a[3],a[2],a[4]+5)}<span>${String.fromCharCode(65+i)}</span></div><h3>${a[0]}</h3><p>${a[1]}</p></article>`).join('');
+$('#rail').querySelectorAll('.pic span').forEach((s,i)=>s.textContent=artists[i][0].split(' ').map(x=>x[0]).join(''));
+const step=d=>{const r=$('#rail'),c=r.querySelector('.art');r.scrollBy({left:d*(c.offsetWidth+24),behavior:'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#rail').tabIndex=0;$('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+function drawLocs(){
+ const now=new Date();
+ $('#locs').innerHTML=locs.map(([c,d,z])=>{
+  const t=new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit'}).format(now);
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:z,weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(now);
+  const wd=parts.find(p=>p.type==='weekday').value,h=+parts.find(p=>p.type==='hour').value;
+  const open=!['Sun','Mon'].includes(wd)&&h>=10&&h<18;
+  return `<div class="loc"><h3>${c}</h3><p>${d}</p><div class="t">${t}</div><div class="s ${open?'o':'c'}">${open?'Open now':'Closed now'}</div></div>`}).join('');
+}
+drawLocs();setInterval(drawLocs,30000);
+
+/* ---------- dialog ---------- */
+const dlg=$('#dlg');
+$('#grid').addEventListener('click',e=>{
+ const b=e.target.closest('.work');if(!b)return;const w=works.find(x=>x.id===+b.dataset.id);
+ $('#dA').innerHTML=art(w.st,w.p,w.seed);$('#dT').textContent=w.t;$('#dB').textContent=w.a+', '+w.y;
+ $('#dD').innerHTML=[['Medium',w.m],['Dimensions',w.s],['Category',w.c],['Location',w.city],['Price',w.pr==='Sold'?'Sold':'Price on request']].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+ $('#dO').textContent='';$('#dF').hidden=w.pr==='Sold';
+ dlg.showModal();
+});
+$('#dX').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#dF').addEventListener('submit',e=>{e.preventDefault();$('#dO').textContent='Thank you. A specialist will be in touch. (Front-end demo: connect an enquiry service to deliver this.)';e.target.reset()});
+$('#sub').addEventListener('submit',e=>{e.preventDefault();$('#ok').textContent='You’re on the list. (Front-end demo: connect a mailing service to store sign-ups.)';e.target.reset()});
+
+/* ---------- nav, language ---------- */
+const nav=$('#nav'),onS=()=>nav.classList.toggle('solid',scrollY>innerHeight*.6||$('#links').classList.contains('open'));
+addEventListener('scroll',onS,{passive:true});onS();
+$('#menu').onclick=()=>{const o=$('#links').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o);onS()};
+$('#links').addEventListener('click',e=>{if(e.target.tagName==='A'){$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');onS()}});
+function setLang(l){
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T[l][KEYS.indexOf(el.dataset.i)]});
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ try{localStorage.setItem('ag-lang',l)}catch(e){}
+}
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
+try{const l=localStorage.getItem('ag-lang');if(l&&T[l])setLang(l)}catch(e){}
+
+/* ---------- 3D hero ---------- */
+function hero(){
+ const cv=$('#gl');if(!window.THREE)return;
+ let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+ const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0b0b0f,12,26);
+ const cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(0,.2,12);
+
+ // studio environment for reflections
+ const pm=new THREE.PMREMGenerator(r),es=new THREE.Scene();es.background=new THREE.Color(0x0c0c10);
+ const panel=(w,h,c,k,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+ panel(12,3,0xffffff,5,0,9,2);panel(3,10,0xffffff,3,-9,0,3);panel(3,10,0x2a4bff,4,9,1,-3);panel(14,2,0xffe8d0,1.5,0,-8,4);panel(4,4,0xffffff,2,2,3,10);
+ sc.environment=pm.fromScene(es,.03).texture;
+
+ const world=new THREE.Group();sc.add(world);
+ const core=new THREE.Mesh(new THREE.TorusKnotGeometry(1.45,.44,360,64,2,3),new THREE.MeshPhysicalMaterial({color:0xe9e9ee,metalness:1,roughness:.12,clearcoat:1,clearcoatRoughness:.08}));
+ world.add(core);
+ const sph=(rad,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(rad,64,48),mat);m.position.set(x,y,z);m.userData.base=y;world.add(m);return m};
+ const balls=[
+  sph(.62,new THREE.MeshPhysicalMaterial({color:0x1a37e6,roughness:.28,clearcoat:.6}),2.7,1.75,-.6),
+  sph(.48,new THREE.MeshStandardMaterial({color:0xf2efe9,roughness:.55}),-2.75,-1.55,.9),
+  sph(.22,new THREE.MeshStandardMaterial({color:0xd9b26f,metalness:1,roughness:.22}),-1.9,2.1,.4),
+  sph(.16,new THREE.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.05}),2.2,-2,1.2)
+ ];
+ const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.18,96),new THREE.MeshStandardMaterial({color:0xf3f1ec,roughness:.4}));plinth.position.y=-2.75;world.add(plinth);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(3.5,.012,8,200),new THREE.MeshBasicMaterial({color:0x8c9dff,transparent:true,opacity:.5}));ring.rotation.x=Math.PI/2.15;world.add(ring);
+
+ // floating framed artworks
+ const orbit=new THREE.Group();world.add(orbit);
+ const loader=new THREE.TextureLoader(),frames=[];
+ const picks=[works[1],works[5],works[4],works[0],works[6],works[7]];
+ picks.forEach((w,i)=>{
+  const g=new THREE.Group(),a=i/picks.length*Math.PI*2,rad=4.4;
+  const back=new THREE.Mesh(new THREE.BoxGeometry(1.36,1.66,.06),new THREE.MeshStandardMaterial({color:0x111114,roughness:.4,metalness:.3}));
+  const mat=new THREE.Mesh(new THREE.PlaneGeometry(1.24,1.54),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9}));mat.position.z=.031;
+  const tex=loader.load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(w.st,w.p,w.seed)),()=>{if(still)draw()});tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
+  const pic=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.3),new THREE.MeshStandardMaterial({map:tex,roughness:.7}));pic.position.z=.033;
+  g.add(back,mat,pic);g.userData={a,rad,y:Math.sin(i*1.9)*1.5};orbit.add(g);frames.push(g);
+ });
+
+ sc.add(new THREE.AmbientLight(0xffffff,.25));
+ const key=new THREE.SpotLight(0xffffff,2.2,40,.5,.6);key.position.set(5,9,8);sc.add(key);
+ const rim=new THREE.DirectionalLight(0x5b72ff,1.4);rim.position.set(-6,2,-6);sc.add(rim);
+
+ let tx=0,ty=0,mx=0,my=0,t=0,vis=true,last=performance.now();
+ addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
+ function size(){
+  const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const wide=w>900;world.position.set(wide?2.9:0,wide?.45:w<520?2.5:2,0);world.scale.setScalar(wide?.8:w<520?.46:.6);
+ }
+ function place(){
+  frames.forEach(f=>{const u=f.userData,a=u.a+t*.12;f.position.set(Math.cos(a)*u.rad,u.y+Math.sin(t*.6+u.a)*.18,Math.sin(a)*u.rad);f.lookAt(cam.position.x-world.position.x,f.position.y,cam.position.z);});
+  core.rotation.set(t*.18,t*.27,0);
+  balls.forEach((b,i)=>b.position.y=b.userData.base+Math.sin(t*.8+i*1.7)*.16);
+  ring.rotation.z=t*.05;
+ }
+ function draw(){mx+=(tx-mx)*.04;my+=(ty-my)*.04;cam.position.x=mx*1.4;cam.position.y=.2-my*.8;cam.lookAt(world.position.x*.6,world.position.y*.5,0);place();r.render(sc,cam)}
+ function loop(now){if(!vis)return;t+=Math.min(now-last,50)/1000;last=now;draw();requestAnimationFrame(loop)}
+ const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
+ size();
+ if(still){t=2;draw();return}
+ const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=performance.now();requestAnimationFrame(loop)}vis=v});io.observe(cv);
+ requestAnimationFrame(loop);
+}
+try{hero()}catch(e){console.error(e)}
+}
+</script>
+</body>
+</html>
