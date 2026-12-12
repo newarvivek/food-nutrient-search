@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artscape Gallery</title>
-<meta name="claude:search" content="A website for Artscape Gallery, an international contemporary art gallery. It opens on a full-screen interactive 3D sculpture with floating framed artworks, then shows current exhibitions, a walk-around 3D virtual gallery room, a filterable collection of randomly generated artworks with tilting cards that changes on every visit, represented artists and six city locations with live local times. Black, white and ultramarine blue with a fashion-magazine serif, like a luxury gallery or museum homepage.">
+<meta name="claude:search" content="A website for Artscape Gallery, an international contemporary art gallery. It opens on a full-screen interactive 3D sculpture with floating framed artworks, then shows current exhibitions, a walk-around 3D virtual gallery room, installation photographs, a filterable collection of paintings, sculptures and photographs with tilting cards, represented artists and six city locations with live local times. Black, white and ultramarine blue with a fashion-magazine serif, like a luxury gallery or museum homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -59,8 +59,14 @@ nav ul a:hover{opacity:1}
 @media(max-width:520px){.lang button:nth-child(n+4){display:none}.logo{font-size:21px}}
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:600px;max-height:1000px;background:radial-gradient(120% 90% at 70% 40%,#1a1b24 0%,#0b0b0f 55%,var(--night) 100%);color:#f4f2ee;overflow:hidden;isolation:isolate}
+.hero{position:relative;height:100svh;min-height:600px;max-height:1000px;background:url(img/hero.jpg) center right/cover,radial-gradient(120% 90% at 70% 40%,#1a1b24 0%,#0b0b0f 55%,var(--night) 100%);color:#f4f2ee;overflow:hidden;isolation:isolate}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero.gl{background:radial-gradient(120% 90% at 70% 40%,#1a1b24 0%,#0b0b0f 55%,var(--night) 100%)}
+.shot-feat{position:relative;overflow:hidden;aspect-ratio:16/10;background:#111;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}
+.shot-feat img{width:100%;height:100%;object-fit:cover}
+.shot-feat figcaption,.ex figcaption{position:absolute;left:14px;bottom:12px;font-size:13px;color:#e9e7e2;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.ex .shot{position:relative}
+.feat{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(8,8,10,.85));z-index:-1;pointer-events:none}
 .hero-in{position:absolute;inset:auto 0 0;padding:0 max(5vw,16px) clamp(32px,6vh,64px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;max-width:1440px;margin-inline:auto}
 .hero h1{font-size:clamp(56px,11vw,168px);line-height:.9;letter-spacing:-.02em;text-shadow:0 4px 40px rgba(0,0,0,.55)}
@@ -82,7 +88,7 @@ nav ul a:hover{opacity:1}
 /* exhibitions */
 .feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .frame{background:var(--mat);padding:clamp(14px,2.2vw,28px);box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.06)}
-.frame svg{width:100%;height:auto;aspect-ratio:4/5}
+.frame img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--alt)}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin-bottom:18px}
 .meta b{color:var(--blue);font-weight:600}
 .feat h3{font-size:clamp(40px,5vw,72px);margin-bottom:12px}
@@ -92,7 +98,9 @@ nav ul a:hover{opacity:1}
 .ex{display:flex;flex-direction:column;gap:14px;text-decoration:none}
 .ex .frame{padding:12px;transition:transform .5s}
 .ex:hover .frame{transform:translateY(-6px)}
-.ex .frame svg{aspect-ratio:5/4}
+.ex .shot{overflow:hidden;aspect-ratio:16/10;background:#111}
+.ex .shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.ex:hover .shot img{transform:scale(1.06)}
 .ex .meta{margin:4px 0 0}
 .ex h3 em{display:block;font-size:.72em;margin-top:6px;color:var(--mute)}
 @media(max-width:860px){.feat,.trio{grid-template-columns:1fr}}
@@ -113,7 +121,7 @@ nav ul a:hover{opacity:1}
 .cap .p span:last-child{color:var(--blue)}
 
 /* statement */
-.state{background:var(--night);color:#f1efeb}
+.state{background:linear-gradient(rgba(8,8,10,.55),rgba(8,8,10,.9)),url(img/i1.jpg) center/cover var(--night);color:#f1efeb}
 .state blockquote{margin:0;font-family:var(--serif);font-size:clamp(30px,4.4vw,60px);line-height:1.12;max-width:22ch}
 .state blockquote em{color:#8c9dff}
 .state .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;align-items:end}
@@ -130,8 +138,8 @@ nav ul a:hover{opacity:1}
 .rail{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin}
 .art{flex:0 0 clamp(240px,26vw,320px);scroll-snap-align:start}
 .art .pic{aspect-ratio:3/4;overflow:hidden;margin-bottom:16px;position:relative}
-.art .pic svg{width:100%;height:100%;transition:transform .8s}
-.art:hover .pic svg{transform:scale(1.05)}
+.art .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.art:hover .pic img{transform:scale(1.06)}
 .art .pic span{position:absolute;left:14px;bottom:12px;font-family:var(--serif);font-size:64px;line-height:1;color:#fff;mix-blend-mode:difference}
 .art h3{font-size:26px}
 .art p{color:var(--mute);font-size:14px;margin-top:4px}
@@ -273,7 +281,7 @@ dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
    <p>Four programmes this season, from a meditation on light in London to a desert archive opening in Dubai.</p>
   </div>
   <div class="feat">
-   <div class="frame" id="featArt"></div>
+   <figure class="shot-feat" style="margin:0"><img src="img/i3.jpg" alt="Installation view of The Weight of Light: an ink landscape lit in a dark room beside a bronze sculpture"><figcaption>Installation view, London</figcaption></figure>
    <div>
     <div class="meta"><b>Now on view</b><span>London, Mayfair</span><span>14 Nov 2026 – 31 Jan 2027</span></div>
     <h3>The Weight of Light</h3>
@@ -309,13 +317,12 @@ dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
   <div class="head">
    <div>
     <h2>The collection</h2>
-    <p style="margin-top:14px;color:var(--mute);max-width:44ch">New works arrive on every visit.</p>
+    <p style="margin-top:14px;color:var(--mute);max-width:44ch">Shown in a new order on every visit. Click any work for details.</p>
     <p class="note" style="margin-top:14px">Artists, works and exhibitions on this page are sample content.</p>
    </div>
    <div class="chips" id="chips" role="group" aria-label="Filter by medium"></div>
   </div>
   <div class="grid" id="grid"></div>
-  <div style="display:flex;justify-content:center;margin-top:clamp(40px,5vw,64px)"><button class="btn" type="button" id="more"><span>Show more works</span></button></div>
  </div>
 </section>
 
@@ -397,55 +404,47 @@ dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
  </div>
 </dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script>
 {
 /* ---------- data (sample) ---------- */
-const P={
- ember:['#14110f','#c2402b','#e8743b','#2b1d17'],
- klein:['#eceae4','#1a37e6','#0d1b7a','#f3d9b1'],
- dusk:['#1d1a2b','#f08a5d','#b83b5e','#f9ed69'],
- sea:['#e6ebe8','#244b5a','#8fb9a8','#f2b880'],
- ink:['#f2efe9','#111114','#9a958c','#d4382c'],
- rose:['#f3e1dc','#c97b84','#7d2e46','#2d2a32'],
- gold:['#0f0f12','#d9b26f','#5a4a2f','#efe6d4'],
- mint:['#dfe9e2','#1f6f5c','#e85d4a','#152a26'],
- night:['#0a0c1c','#3b4bff','#a8b4ff','#ff6a3d'],
- lemon:['#f6f1e1','#f2c12e','#222222','#e4572e'],
- moss:['#1c211b','#7a8f5b','#d9cba3','#c4572c'],
- coral:['#fde8e0','#ff6f59','#254441','#43aa8b'],
- slate:['#22252b','#e9e5dc','#7f8a99','#e0b64a'],
- lilac:['#efeaf6','#6a4c93','#ff595e','#1982c4'],
- terra:['#efe3d3','#a23b2a','#2e4057','#d8a31a']
-};
 const works=[
- {id:1,t:'Daylight, Kyoto IV',a:'Kenji Morimoto',c:'Painting',y:2026,m:'Oil and wax on linen',s:'200 × 160 cm',city:'London',pr:'Enquire',st:'field',p:P.gold,seed:11},
- {id:2,t:'Blue Theorem',a:'Inès Laurent',c:'Painting',y:2025,m:'Acrylic on canvas',s:'180 × 140 cm',city:'Paris',pr:'Enquire',st:'orbit',p:P.klein,seed:23},
- {id:3,t:'Monolith for a Quiet Sea',a:'Elias Lindqvist',c:'Sculpture',y:2026,m:'Carrara marble, patinated bronze',s:'142 × 60 × 60 cm',city:'Tokyo',pr:'Enquire',st:'form',p:P.sea,seed:37},
- {id:4,t:'Harmattan',a:'Amara Okafor',c:'Painting',y:2024,m:'Oil on canvas',s:'150 × 120 cm',city:'New York',pr:'Sold',st:'field',p:P.ember,seed:41},
- {id:5,t:'Signal / Noise',a:'Min-seo Park',c:'Digital',y:2026,m:'Generative work, edition of 8',s:'4K display, variable',city:'Hong Kong',pr:'Enquire',st:'lines',p:P.night,seed:53},
- {id:6,t:'Desert Index 07',a:'Yara Haddad',c:'Photography',y:2025,m:'Archival pigment print, edition of 5',s:'120 × 96 cm',city:'Dubai',pr:'Enquire',st:'sun',p:P.dusk,seed:67},
- {id:7,t:'Fold in Red',a:'Lena Vogt',c:'Works on paper',y:2025,m:'Gouache and ink on cotton paper',s:'76 × 56 cm',city:'Paris',pr:'Enquire',st:'shard',p:P.ink,seed:71},
- {id:8,t:'Pulse, Medellín',a:'Sofía Restrepo',c:'Sculpture',y:2026,m:'Polished stainless steel',s:'90 × 90 × 40 cm',city:'New York',pr:'Enquire',st:'form',p:P.rose,seed:83},
- {id:9,t:'Garden Equation',a:'Sofía Restrepo',c:'Works on paper',y:2024,m:'Screenprint, edition of 30',s:'70 × 50 cm',city:'London',pr:'Enquire',st:'orbit',p:P.mint,seed:97},
- {id:10,t:'Beirut, 5:42 am',a:'Yara Haddad',c:'Photography',y:2026,m:'Archival pigment print, edition of 5',s:'100 × 80 cm',city:'Dubai',pr:'Enquire',st:'sun',p:P.sea,seed:101},
- {id:11,t:'Lattice of Hours',a:'Min-seo Park',c:'Digital',y:2025,m:'Real-time animation, edition of 6',s:'Projection, variable',city:'Tokyo',pr:'Enquire',st:'shard',p:P.night,seed:113},
- {id:12,t:'After Rothko’s Window',a:'Inès Laurent',c:'Painting',y:2026,m:'Oil on linen',s:'210 × 170 cm',city:'Paris',pr:'Enquire',st:'field',p:P.rose,seed:127}
-];
+ {id:1,img:'p1',t:'Daylight, Kyoto IV',a:'Kenji Morimoto',c:'Painting',y:2026,m:'Oil and wax on linen',s:'200 × 160 cm',city:'London',pr:'Enquire'},
+ {id:2,img:'p4',t:'Blue Theorem',a:'Inès Laurent',c:'Painting',y:2025,m:'Acrylic on canvas',s:'180 × 140 cm',city:'Paris',pr:'Enquire'},
+ {id:3,img:'s1',t:'Endless Knot',a:'Elias Lindqvist',c:'Sculpture',y:2026,m:'Carrara marble',s:'110 × 90 × 70 cm',city:'Tokyo',pr:'Enquire'},
+ {id:4,img:'p3',t:'Harmattan',a:'Amara Okafor',c:'Painting',y:2024,m:'Oil on canvas',s:'150 × 120 cm',city:'New York',pr:'Sold'},
+ {id:5,img:'d1',t:'Signal / Noise',a:'Min-seo Park',c:'Digital',y:2026,m:'Generative work, edition of 8',s:'4K display, variable',city:'Hong Kong',pr:'Enquire'},
+ {id:6,img:'ph1',t:'Desert Index 07',a:'Yara Haddad',c:'Photography',y:2025,m:'Archival pigment print, edition of 5',s:'120 × 96 cm',city:'Dubai',pr:'Enquire'},
+ {id:7,img:'p9',t:'Fold in Red',a:'Lena Vogt',c:'Works on paper',y:2025,m:'Screenprint on cotton paper',s:'76 × 56 cm',city:'Paris',pr:'Enquire'},
+ {id:8,img:'s3',t:'Pulse, Medellín',a:'Sofía Restrepo',c:'Sculpture',y:2026,m:'Polished stainless steel',s:'90 × 80 × 70 cm',city:'New York',pr:'Enquire'},
+ {id:9,img:'p6',t:'Salt Meridian',a:'Amara Okafor',c:'Painting',y:2026,m:'Oil on linen',s:'160 × 130 cm',city:'London',pr:'Enquire'},
+ {id:10,img:'p8',t:'Mountains Without Names',a:'Kenji Morimoto',c:'Works on paper',y:2025,m:'Sumi ink on kozo paper',s:'136 × 70 cm',city:'London',pr:'Enquire'},
+ {id:11,img:'d2',t:'Lattice of Hours',a:'Min-seo Park',c:'Digital',y:2025,m:'Real-time render, edition of 6',s:'Projection, variable',city:'Tokyo',pr:'Enquire'},
+ {id:12,img:'p2',t:'After Rothko’s Window',a:'Inès Laurent',c:'Painting',y:2026,m:'Oil on linen',s:'210 × 170 cm',city:'Paris',pr:'Enquire'},
+ {id:13,img:'p5',t:'Carnival Weather',a:'Sofía Restrepo',c:'Painting',y:2025,m:'Acrylic and oil stick on canvas',s:'170 × 140 cm',city:'New York',pr:'Enquire'},
+ {id:14,img:'s2',t:'Vigil',a:'Sofía Restrepo',c:'Sculpture',y:2024,m:'Patinated bronze',s:'142 × 40 × 40 cm',city:'Hong Kong',pr:'Enquire'},
+ {id:15,img:'ph3',t:'Colonnade, Noon',a:'Yara Haddad',c:'Photography',y:2026,m:'C-type print, edition of 3',s:'150 × 120 cm',city:'Dubai',pr:'Enquire'},
+ {id:16,img:'p10',t:'Garden Equation',a:'Lena Vogt',c:'Works on paper',y:2024,m:'Screenprint, edition of 30',s:'70 × 50 cm',city:'London',pr:'Enquire'},
+ {id:17,img:'p11',t:'Night Procession',a:'Amara Okafor',c:'Painting',y:2026,m:'Oil on canvas',s:'190 × 150 cm',city:'New York',pr:'Enquire'},
+ {id:18,img:'s4',t:'Monolith for a Quiet Sea',a:'Elias Lindqvist',c:'Sculpture',y:2026,m:'Basalt and lacquered steel',s:'96 × 96 × 40 cm',city:'Tokyo',pr:'Enquire'},
+ {id:19,img:'p7',t:'Morning, Valle del Cauca',a:'Sofía Restrepo',c:'Painting',y:2025,m:'Oil on linen',s:'120 × 100 cm',city:'Paris',pr:'Sold'},
+ {id:20,img:'ph2',t:'Desert Index 12',a:'Yara Haddad',c:'Photography',y:2026,m:'Archival pigment print, edition of 5',s:'120 × 96 cm',city:'Dubai',pr:'Enquire'},
+ {id:21,img:'p12',t:'Ensō, Winter',a:'Kenji Morimoto',c:'Works on paper',y:2026,m:'Sumi ink on paper',s:'90 × 70 cm',city:'London',pr:'Enquire'}
+].sort(()=>Math.random()-.5);
 const artists=[
- ['Kenji Morimoto','Japan · Painting',P.gold,'field',11],
- ['Inès Laurent','France · Painting',P.klein,'orbit',23],
- ['Amara Okafor','Nigeria · Painting',P.ember,'field',41],
- ['Yara Haddad','Lebanon · Photography',P.dusk,'sun',67],
- ['Min-seo Park','South Korea · Digital art',P.night,'lines',53],
- ['Sofía Restrepo','Colombia · Sculpture',P.rose,'form',83],
- ['Lena Vogt','Germany · Works on paper',P.ink,'shard',71],
- ['Elias Lindqvist','Sweden · Sculpture',P.sea,'form',37]
+ ['Kenji Morimoto','Japan · Painting and ink','p8'],
+ ['Inès Laurent','France · Painting','p2'],
+ ['Amara Okafor','Nigeria · Painting','p11'],
+ ['Yara Haddad','Lebanon · Photography','ph1'],
+ ['Min-seo Park','South Korea · Digital art','d1'],
+ ['Sofía Restrepo','Colombia · Sculpture and painting','s2'],
+ ['Lena Vogt','Germany · Works on paper','p9'],
+ ['Elias Lindqvist','Sweden · Sculpture','s1']
 ];
 const exhib=[
- {t:'Chromatic Field',a:'Inès Laurent',city:'Paris, Le Marais',d:'5 Dec 2026 – 22 Feb 2027',k:'Now on view',w:12},
- {t:'Soft Geometry',a:'Group exhibition',city:'Tokyo, Roppongi',d:'20 Nov 2026 – 14 Feb 2027',k:'Now on view',w:11},
- {t:'Desert Index',a:'Yara Haddad',city:'Dubai, Alserkal Avenue',d:'Opens 18 Jan 2027',k:'Upcoming',w:6}
+ {t:'Chromatic Field',a:'Inès Laurent and guests',city:'Paris, Le Marais',d:'5 Dec 2026 – 22 Feb 2027',k:'Now on view',img:'i1',cap:'Installation view, Paris'},
+ {t:'Soft Geometry',a:'Group exhibition',city:'Tokyo, Roppongi',d:'20 Nov 2026 – 14 Feb 2027',k:'Now on view',img:'i2',cap:'Installation view, Tokyo'},
+ {t:'Desert Index',a:'Yara Haddad',city:'Dubai, Alserkal Avenue',d:'Opens 18 Jan 2027',k:'Upcoming',img:'ph1',cap:'Desert Index 07, 2025'}
 ];
 const locs=[
  ['London','Mayfair','Europe/London'],['Paris','Le Marais','Europe/Paris'],['New York','Chelsea','America/New_York'],
@@ -460,103 +459,24 @@ const T={
 };
 const KEYS=['ex','co','ar','vi','tag','cta','cta2','to'];
 
-/* ---------- generative artworks (SVG) ---------- */
-let uid=0;
-const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
-function art(st,p,seed,ratio){
- const R=rng(seed*7919+1),id='g'+(uid++),W=400,H=ratio==='w'?320:500;let g='';
- const n=(a,b)=>(a+R()*(b-a)).toFixed(1);
- if(st==='field'){
-  const h1=H*.42,h2=H*.14,h3=H*.26;
-  g=`<filter id="${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
-  <g filter="url(#${id})"><rect x="44" y="${H*.07}" width="312" height="${h1}" fill="${p[1]}"/><rect x="44" y="${H*.07+h1+18}" width="312" height="${h2}" fill="${p[3]}" opacity=".85"/><rect x="44" y="${H*.07+h1+h2+36}" width="312" height="${h3}" fill="${p[2]}"/></g>`;
- }else if(st==='orbit'){
-  const cx=n(150,250),cy=H*.45;
-  g=`<circle cx="${cx}" cy="${cy}" r="${H*.27}" fill="${p[1]}"/><circle cx="${+cx+60}" cy="${cy-40}" r="${H*.1}" fill="${p[3]}"/>
-  <path d="M40 ${H*.8} A170 170 0 0 1 360 ${H*.8}" fill="none" stroke="${p[2]}" stroke-width="14"/><rect x="40" y="${H*.86}" width="${n(120,240)}" height="10" fill="${p[2]}"/>
-  <circle cx="${n(60,120)}" cy="${H*.14}" r="16" fill="none" stroke="${p[2]}" stroke-width="3"/>`;
- }else if(st==='lines'){
-  for(let i=0;i<46;i++){const y=H*.08+i*(H*.84/46),a=n(-90,90),b=n(-90,90);g+=`<path d="M-10 ${y} C 130 ${y+ +a}, 270 ${y+ +b}, 410 ${y}" fill="none" stroke="${p[1+i%3]}" stroke-width="${i%7?1.4:3}" opacity="${i%3?.9:.6}"/>`}
-  g+=`<circle cx="${n(120,280)}" cy="${H*.5}" r="${H*.12}" fill="${p[3]}" opacity=".9" style="mix-blend-mode:screen"/>`;
- }else if(st==='sun'){
-  g=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient></defs>
-  <rect width="${W}" height="${H*.62}" fill="url(#${id})"/><circle cx="${n(150,250)}" cy="${H*.5}" r="${H*.16}" fill="${p[3]}"/>
-  <rect y="${H*.62}" width="${W}" height="${H*.38}" fill="${p[1]}"/>`;
-  for(let i=0;i<9;i++)g+=`<rect x="${n(110,200)}" y="${H*.64+i*H*.035}" width="${n(40,160)}" height="${2+i*.4}" fill="${p[3]}" opacity="${(.8-i*.07).toFixed(2)}"/>`;
-  g+=`<path d="M0 ${H*.62} L${n(60,140)} ${H*.52} L${n(180,240)} ${H*.62} Z" fill="${p[0]}" opacity=".55"/>`;
- }else if(st==='shard'){
-  for(let i=0;i<9;i++){const x=n(20,320),y=n(20,H-120),s=n(60,180);g+=`<polygon points="${x},${y} ${+x+ +s},${n(+y-30,+y+40)} ${n(+x,+x+ +s)},${+y+ +s}" fill="${p[1+i%3]}" opacity="${i%2?.9:.75}"/>`}
-  g+=`<line x1="30" y1="${H-40}" x2="370" y2="${H-40}" stroke="${p[1]}" stroke-width="2"/>`;
- }else if(st==='form'){
-  g=`<defs><radialGradient id="${id}a" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></radialGradient>
-  <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[3]}" stop-opacity=".25"/></linearGradient>
-  <linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfcac2"/></linearGradient></defs>
-  <rect width="${W}" height="${H}" fill="url(#${id}b)"/>
-  <ellipse cx="200" cy="${H*.8}" rx="120" ry="14" fill="#000" opacity=".18"/>
-  <rect x="110" y="${H*.66}" width="180" height="${H*.14}" fill="url(#${id}c)"/><rect x="110" y="${H*.66}" width="180" height="6" fill="#fff"/>
-  <path d="M200 ${H*.16} C 290 ${H*.2}, 280 ${H*.44}, 230 ${H*.5} C 300 ${H*.56}, 280 ${H*.66}, 200 ${H*.66} C 120 ${H*.66}, 100 ${H*.56}, 170 ${H*.5} C 120 ${H*.44}, 110 ${H*.2}, 200 ${H*.16} Z" fill="url(#${id}a)"/>`;
- }else if(st==='wave'){
-  for(let i=0;i<7;i++){const y=H*(.25+i*.11),a=n(20,60),f=n(.008,.025),ph=n(0,6);let d=`M0 ${H}L0 ${y}`;for(let x=0;x<=400;x+=10)d+=`L${x} ${(y+Math.sin(x*f+ +ph)*a).toFixed(1)}`;g+=`<path d="${d}L400 ${H}Z" fill="${p[1+i%3]}" opacity="${(.55+i*.06).toFixed(2)}"/>`}
-  g+=`<circle cx="${n(80,320)}" cy="${H*.17}" r="${n(22,46)}" fill="${p[3]}"/>`;
- }else if(st==='mosaic'){
-  const c=4,sz=400/c,rows=Math.ceil(H/sz);
-  for(let y=0;y<rows;y++)for(let x=0;x<c;x++){const X=x*sz,Y=y*sz,k=Math.floor(R()*4),col=p[1+Math.floor(R()*3)],q=Math.floor(R()*4);
-   g+=`<rect x="${X}" y="${Y}" width="${sz}" height="${sz}" fill="${R()>.5?p[0]:col}"/>`;
-   if(k===0)g+=`<circle cx="${X+sz/2}" cy="${Y+sz/2}" r="${sz*.36}" fill="${p[1+(q%3)]}"/>`;
-   else if(k===1){const cx=X+(q&1?sz:0),cy=Y+(q&2?sz:0);g+=`<path d="M${cx} ${cy} L${cx+(q&1?-sz:sz)} ${cy} A${sz} ${sz} 0 0 ${q===1||q===2?0:1} ${cx} ${cy+(q&2?-sz:sz)} Z" fill="${p[1+((q+1)%3)]}"/>`}
-   else if(k===2)g+=`<polygon points="${X},${Y+sz} ${X+sz},${Y+sz} ${X+(q&1?sz:0)},${Y}" fill="${p[1+((q+2)%3)]}"/>`;}
- }else if(st==='face'){
-  const cx=n(180,220);
-  g=`<rect width="${W/2}" height="${H}" fill="${p[3]}" opacity=".35"/>
-  <ellipse cx="${cx}" cy="${H*.48}" rx="110" ry="${H*.3}" fill="${p[1]}"/>
-  <path d="M${cx} ${H*.18} C ${+cx+150} ${H*.3}, ${+cx+120} ${H*.7}, ${cx} ${H*.78} Z" fill="${p[2]}" opacity=".85"/>
-  <ellipse cx="${cx-45}" cy="${H*.42}" rx="22" ry="12" fill="${p[0]}"/><circle cx="${cx-45}" cy="${H*.42}" r="7" fill="${p[3]}"/>
-  <ellipse cx="${+cx+48}" cy="${H*.38}" rx="16" ry="24" fill="${p[0]}"/><circle cx="${+cx+48}" cy="${H*.39}" r="7" fill="${p[1]}"/>
-  <path d="M${cx} ${H*.42} L${cx-22} ${H*.58} L${+cx+6} ${H*.6}" fill="none" stroke="${p[0]}" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M${cx-40} ${H*.67} Q ${cx} ${H*.72} ${+cx+38} ${H*.65}" fill="none" stroke="${p[3]}" stroke-width="9" stroke-linecap="round"/>
-  <rect x="${cx-60}" y="${H*.78}" width="120" height="${H*.22}" fill="${p[2]}"/>`;
- }else if(st==='brush'){
-  for(let i=0;i<14;i++){const x=n(-20,300),y=n(30,H-40),l=n(80,260),w=n(10,46);g+=`<path d="M${x} ${y} q ${l/2} ${n(-60,60)} ${l} ${n(-30,30)}" fill="none" stroke="${p[1+i%3]}" stroke-width="${w}" stroke-linecap="round" opacity="${(.6+R()*.4).toFixed(2)}"/>`}
- }else if(st==='arch'){
-  for(let i=0;i<6;i++){const w=320-i*48,x=200-w/2,top=H*.12+i*30;g+=`<path d="M${x} ${H} L${x} ${top+w/2} A${w/2} ${w/2} 0 0 1 ${x+w} ${top+w/2} L${x+w} ${H} Z" fill="${p[i%4]}"/>`}
- }
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W*2}" height="${H*2}" preserveAspectRatio="xMidYMid slice" role="img"><rect width="${W}" height="${H}" fill="${p[0]}"/>${g}</svg>`;
-}
+const pic=(w,lazy=true)=>`<img src="img/${w.img}.jpg" alt="${esc(w.t)} by ${esc(w.a)}" width="640" height="800"${lazy?' loading="lazy"':''} decoding="async">`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 
 /* ---------- render sections ---------- */
-$('#featArt').innerHTML=art('field',P.gold,11);
-$('#trio').innerHTML=exhib.map(e=>{const w=works.find(x=>x.id===e.w);return `<a class="ex" href="#collection"><div class="frame">${art(w.st,w.p,w.seed,'w')}</div><div class="meta"><b>${e.k}</b><span>${e.city}</span></div><h3>${e.t}<em>${e.a}</em></h3><p class="note">${e.d}</p></a>`}).join('');
+$('#trio').innerHTML=exhib.map(e=>`<a class="ex" href="#collection"><div class="shot"><img src="img/${e.img}.jpg" alt="${esc(e.cap)}" loading="lazy" decoding="async"><figcaption>${esc(e.cap)}</figcaption></div><div class="meta"><b>${e.k}</b><span>${e.city}</span></div><h3>${e.t}<em>${e.a}</em></h3><p class="note">${e.d}</p></a>`).join('');
 $('#figs').innerHTML=[[locs.length,'gallery spaces'],[artists.length,'represented artists'],[exhib.length+1,'exhibitions this season']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
 const cities=locs.map(l=>`<span>${l[0]}</span>`).join('');$('#mq').innerHTML=cities;$('#mq2').innerHTML=cities;
-
-/* random artworks: new pieces are generated on every visit */
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const ADJ=['Silent','Quiet','Burning','Midnight','Borrowed','Electric','Tender','Hollow','Golden','Distant','Restless','Folded','Salt','Paper','Velvet','Blue','Northern','Liquid','Second','Ancient'];
-const NOUN=['Horizon','Garden','Archive','Window','Tide','Orbit','Mirror','Harbour','Theorem','Season','Monument','Rhythm','Bloom','Atlas','Echo','Meridian','Portrait','Weather','Threshold','Choir'];
-const STYLE={field:'Painting',orbit:'Painting',wave:'Painting',face:'Painting',brush:'Painting',arch:'Works on paper',mosaic:'Works on paper',shard:'Digital',lines:'Digital',sun:'Photography',form:'Sculpture'};
-const MED={Painting:['Oil on linen','Acrylic on canvas','Oil and wax on panel','Tempera on linen'],'Works on paper':['Gouache on cotton paper','Screenprint, edition of 30','Collage and ink on paper'],Digital:['Generative work, edition of 8','Real-time animation, edition of 6'],Photography:['Archival pigment print, edition of 5','C-type print, edition of 3'],Sculpture:['Carrara marble','Patinated bronze','Polished stainless steel']};
-const SIZE={Painting:()=>`${pick([120,140,160,180,200])} × ${pick([90,100,120,140])} cm`,'Works on paper':()=>`${pick([56,70,76])} × ${pick([42,50,56])} cm`,Digital:()=>'Display, variable',Photography:()=>`${pick([80,100,120])} × ${pick([64,80,96])} cm`,Sculpture:()=>`${pick([60,90,140])} × ${pick([40,60])} × ${pick([40,60])} cm`};
-let nextId=1000;
-function randomWork(){
- const st=pick(Object.keys(STYLE)),c=STYLE[st],a=pick(artists);
- const t=Math.random()<.3?`${pick(NOUN)} No. ${Math.ceil(Math.random()*24)}`:`${pick(ADJ)} ${pick(NOUN)}`;
- return {id:nextId++,t,a:a[0],c,y:pick([2023,2024,2025,2026]),m:pick(MED[c]),s:SIZE[c](),city:pick(locs)[0],pr:Math.random()<.15?'Sold':'Enquire',st,p:pick(Object.values(P)),seed:Math.floor(Math.random()*1e6)+1};
-}
-const more=n=>{for(let i=0;i<n;i++)works.push(randomWork())};
-more(8);
 const cats=['All','Painting','Sculpture','Photography','Digital','Works on paper'];
 let cat='All';
 function drawGrid(){
  $('#chips').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
- $('#grid').innerHTML=works.filter(w=>cat==='All'||w.c===cat).map(w=>`<button class="work" type="button" data-id="${w.id}" aria-label="${esc(w.t)} by ${esc(w.a)}"><div class="frame">${art(w.st,w.p,w.seed)}</div><div class="cap"><h3>${esc(w.t)}</h3><p>${esc(w.a)}, ${w.y} · ${esc(w.c)}</p><div class="p"><span>${esc(w.city)}</span><span>${w.pr}</span></div></div></button>`).join('');
+ $('#grid').innerHTML=(cat==='All'?works.slice(0,20):works.filter(w=>w.c===cat)).map(w=>`<button class="work" type="button" data-id="${w.id}" aria-label="${esc(w.t)} by ${esc(w.a)}"><div class="frame">${pic(w)}</div><div class="cap"><h3>${esc(w.t)}</h3><p>${esc(w.a)}, ${w.y} · ${esc(w.c)}</p><div class="p"><span>${esc(w.city)}</span><span>${w.pr}</span></div></div></button>`).join('');
 }
 drawGrid();
-$('#more').addEventListener('click',()=>{more(8);drawGrid()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;drawGrid()});
 
-$('#rail').innerHTML=artists.map((a,i)=>`<article class="art"><div class="pic">${art(a[3],a[2],a[4]+5)}<span>${String.fromCharCode(65+i)}</span></div><h3>${a[0]}</h3><p>${a[1]}</p></article>`).join('');
+$('#rail').innerHTML=artists.map((a,i)=>`<article class="art"><div class="pic"><img src="img/${a[2]}.jpg" alt="Work by ${a[0]}" loading="lazy" decoding="async"><span>${String.fromCharCode(65+i)}</span></div><h3>${a[0]}</h3><p>${a[1]}</p></article>`).join('');
 $('#rail').querySelectorAll('.pic span').forEach((s,i)=>s.textContent=artists[i][0].split(' ').map(x=>x[0]).join(''));
 const step=d=>{const r=$('#rail'),c=r.querySelector('.art');r.scrollBy({left:d*(c.offsetWidth+24),behavior:'smooth'})};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
@@ -577,7 +497,7 @@ drawLocs();setInterval(drawLocs,30000);
 const dlg=$('#dlg');
 function openWork(w){
  if(!w||dlg.open)return;
- $('#dA').innerHTML=art(w.st,w.p,w.seed);$('#dT').textContent=w.t;$('#dB').textContent=w.a+', '+w.y;
+ $('#dA').innerHTML=pic(w,false);$('#dT').textContent=w.t;$('#dB').textContent=w.a+', '+w.y;
  $('#dD').innerHTML=[['Medium',w.m],['Dimensions',w.s],['Category',w.c],['Location',w.city],['Price',w.pr==='Sold'?'Sold':'Price on request']].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
  $('#dO').textContent='';$('#dF').hidden=w.pr==='Sold';
  dlg.showModal();
@@ -633,7 +553,7 @@ function makeEnv(r){
  panel(12,3,0xffffff,5,0,9,2);panel(3,10,0xffffff,3,-9,0,3);panel(3,10,0x2a4bff,4,9,1,-3);panel(14,2,0xffe8d0,1.5,0,-8,4);panel(4,4,0xffffff,2,2,3,10);
  const t=pm.fromScene(es,.03).texture;pm.dispose();return t;
 }
-function texFor(w,cb){const t=loader.load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(w.st,w.p,w.seed)),cb);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function texFor(w,cb){const t=loader.load('img/'+w.img+'.jpg',cb);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
 function setArt(g,w,cb){g.userData.w=w;const m=g.userData.pic.material;if(m.map)m.map.dispose();m.map=texFor(w,cb);m.needsUpdate=true}
 function framed(w,basic,cb){
  const g=new THREE.Group();
@@ -663,7 +583,7 @@ const shuffled=n=>[...works].sort(()=>Math.random()-.5).slice(0,n);
 
 /* ---------- 3D hero ---------- */
 function hero(){
- const cv=$('#gl'),r=makeRenderer(cv);if(!r)return;
+ const cv=$('#gl'),r=makeRenderer(cv);if(!r)return;cv.closest('.hero').classList.add('gl');
  const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0b0b0f,12,26);sc.environment=makeEnv(r);
  const cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(0,.2,12);
  const world=new THREE.Group(),spinG=new THREE.Group();sc.add(world);world.add(spinG);
@@ -679,7 +599,7 @@ function hero(){
  const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.18,96),new THREE.MeshStandardMaterial({color:0xf3f1ec,roughness:.4}));plinth.position.y=-2.75;spinG.add(plinth);
  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.5,.012,8,200),new THREE.MeshBasicMaterial({color:0x8c9dff,transparent:true,opacity:.5}));ring.rotation.x=Math.PI/2.15;spinG.add(ring);
  const orbit=new THREE.Group();spinG.add(orbit);
- const frames=shuffled(12).filter(w=>w.st!=='form').slice(0,6).map((w,i,arr)=>{
+ const frames=shuffled(21).filter(w=>w.c!=='Sculpture').slice(0,6).map((w,i,arr)=>{
   const g=framed(w,false);g.userData.a=i/arr.length*Math.PI*2;g.userData.y=Math.sin(i*1.9)*1.5;orbit.add(g);return g;
  });
  sc.add(new THREE.AmbientLight(0xffffff,.25));
