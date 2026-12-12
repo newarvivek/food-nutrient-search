@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artscape Gallery</title>
-<meta name="claude:search" content="A website for Artscape Gallery, an international contemporary art gallery. It opens on a full-screen interactive 3D sculpture with floating framed artworks, then shows current exhibitions, a filterable collection of randomly generated artworks that changes on every visit, represented artists and six city locations with live local times. Black, white and ultramarine blue with a fashion-magazine serif, like a luxury gallery or museum homepage.">
+<meta name="claude:search" content="A website for Artscape Gallery, an international contemporary art gallery. It opens on a full-screen interactive 3D sculpture with floating framed artworks, then shows current exhibitions, a walk-around 3D virtual gallery room, a filterable collection of randomly generated artworks with tilting cards that changes on every visit, represented artists and six city locations with live local times. Black, white and ultramarine blue with a fashion-magazine serif, like a luxury gallery or museum homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@ nav ul a:hover{opacity:1}
 .lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
 #menu{display:none;margin-left:auto;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
 #menu span{display:block;height:1.5px;background:currentColor;margin:7px 8px}
-@media(max-width:960px){
+@media(max-width:1100px){
  nav ul{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:var(--bg);color:var(--ink);padding:8px max(5vw,16px) 24px;box-shadow:0 1px 0 var(--line);display:none}
  nav ul.open{display:flex}
  nav ul a{display:block;padding:14px 0;font-family:var(--serif);font-size:26px;border-bottom:1px solid var(--line)}
@@ -194,6 +194,32 @@ dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}
 @media(max-width:760px){.dl{grid-template-columns:1fr}.dl .l .frame{max-width:260px}}
 
+/* virtual room */
+.room{background:#0e0e11;color:#f1efeb;padding-bottom:0}
+.room .head p{color:#b9b7b2}
+.room .ctl button{background:transparent;color:#f1efeb;border-color:#34343b}
+.room .ctl button:hover{background:#f1efeb;color:#0e0e11}
+.room .ctl .rh{width:auto;border-radius:999px;padding:0 20px;font-size:15px;font-weight:600}
+.rwrap{position:relative;height:min(80svh,780px);min-height:440px;margin-inline:calc(-1*max(5vw,16px))}
+#rm{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+#rm:active{cursor:grabbing}
+.rwrap::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(10,10,12,.85));pointer-events:none}
+.rcap{position:absolute;z-index:1;left:max(5vw,16px);right:max(5vw,16px);bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.rcap b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(26px,3vw,40px);line-height:1.1}
+.rcap span{color:#cfcdc8;font-size:15px}
+.rcap .h{font-size:14px;color:#b9b7b2}
+.hint{margin-top:18px;font-size:14px;color:#a9a7a2}
+/* 3D tilt */
+.work .frame,.ex .frame,.feat .frame{position:relative;transform-style:preserve-3d}
+.work .frame::after,.ex .frame::after,.feat .frame::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.4),transparent 55%);opacity:0;transition:opacity .35s;pointer-events:none}
+.frame.on{transition:transform .1s linear,box-shadow .3s}
+.frame.on::after{opacity:1}
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--klein);pointer-events:none;z-index:60;display:none;place-items:center;color:#fff;font-size:13px;font-weight:600;transition:width .25s,height .25s,margin .25s,opacity .25s}
+#cur span{opacity:0;transition:opacity .2s}
+#cur.big{width:78px;height:78px;margin:-39px 0 0 -39px}
+#cur.big span{opacity:1}
+@media(pointer:fine){#cur{display:grid}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -203,6 +229,7 @@ dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
  <a class="logo" href="#top">Artscape <i>Gallery</i></a>
  <ul id="links">
   <li><a href="#exhibitions" data-i="ex">Exhibitions</a></li>
+  <li><a href="#tour" data-i="to">Virtual tour</a></li>
   <li><a href="#collection" data-i="co">Collection</a></li>
   <li><a href="#artists" data-i="ar">Artists</a></li>
   <li><a href="#visit" data-i="vi">Visit</a></li>
@@ -227,6 +254,7 @@ dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
     <a class="btn solid" href="#exhibitions" data-i="cta">View exhibitions</a>
     <a class="btn" href="#collection"><span data-i="cta2">Explore the collection</span></a>
    </div>
+   <p class="hint">Drag to spin the sculpture. Click a floating work to open it.</p>
   </div>
   <a class="now" href="#exhibitions" style="text-decoration:none">
    <span><i class="dot"></i>Now on view · London, Mayfair</span>
@@ -258,12 +286,22 @@ dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
  </div>
 </section>
 
-<section class="band state">
+
+
+<section class="band room" id="tour">
  <div class="wrap">
-  <blockquote>A gallery without borders, for art that <em>refuses</em> to stay still.</blockquote>
-  <p>Artscape Gallery represents painters, sculptors and image-makers from four continents, presenting their work in purpose-built spaces from London to Tokyo, and to collectors and institutions worldwide.</p>
-  <div class="figs" id="figs"></div>
+  <div class="head">
+   <div>
+    <h2>Step inside</h2>
+    <p style="margin-top:14px">A virtual walk through the London gallery, rehung with new works on every visit. Drag to look around, click any work to see it up close.</p>
+   </div>
+   <div class="ctl"><button type="button" id="rmP" aria-label="Turn left">←</button><button type="button" id="rmN" aria-label="Turn right">→</button><button type="button" class="rh" id="rmR">Rehang the room</button></div>
+  </div>
  </div>
+ <div class="rwrap">
+   <canvas id="rm" tabindex="0" aria-label="3D gallery room. Use the left and right arrow keys to turn, Enter to open the work in front of you."></canvas>
+   <div class="rcap"><div><b id="rcT"></b><span id="rcA"></span></div><span class="h">Drag to look around · Click a work</span></div>
+  </div>
 </section>
 
 <section class="band" id="collection">
@@ -278,6 +316,14 @@ dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
   </div>
   <div class="grid" id="grid"></div>
   <div style="display:flex;justify-content:center;margin-top:clamp(40px,5vw,64px)"><button class="btn" type="button" id="more"><span>Show more works</span></button></div>
+ </div>
+</section>
+
+<section class="band state">
+ <div class="wrap">
+  <blockquote>A gallery without borders, for art that <em>refuses</em> to stay still.</blockquote>
+  <p>Artscape Gallery represents painters, sculptors and image-makers from four continents, presenting their work in purpose-built spaces from London to Tokyo, and to collectors and institutions worldwide.</p>
+  <div class="figs" id="figs"></div>
  </div>
 </section>
 
@@ -330,6 +376,8 @@ dialog::backdrop{background:rgba(8,8,10,.78);backdrop-filter:blur(6px)}
   <div class="base"><span>© 2026 Artscape Gallery</span><span>Sample content for design purposes</span></div>
  </div>
 </footer>
+
+<div id="cur" aria-hidden="true"><span></span></div>
 
 <dialog id="dlg" aria-labelledby="dT">
  <div class="dl">
@@ -404,13 +452,13 @@ const locs=[
  ['Dubai','Alserkal Avenue','Asia/Dubai'],['Hong Kong','Central','Asia/Hong_Kong'],['Tokyo','Roppongi','Asia/Tokyo']
 ];
 const T={
- en:['Exhibitions','Collection','Artists','Visit','Contemporary art, shown in six cities across the world.','View exhibitions','Explore the collection'],
- fr:['Expositions','Collection','Artistes','Visiter','L’art contemporain, présenté dans six villes à travers le monde.','Voir les expositions','Découvrir la collection'],
- zh:['展览','馆藏','艺术家','参观','当代艺术，呈现于全球六座城市。','查看展览','探索馆藏'],
- ja:['展覧会','コレクション','アーティスト','来館案内','世界6都市で紹介する現代アート。','展覧会を見る','コレクションを見る'],
- ar:['المعارض','المجموعة','الفنانون','الزيارة','فن معاصر يُعرض في ست مدن حول العالم.','استعرض المعارض','اكتشف المجموعة']
+ en:['Exhibitions','Collection','Artists','Visit','Contemporary art, shown in six cities across the world.','View exhibitions','Explore the collection','Virtual tour'],
+ fr:['Expositions','Collection','Artistes','Visiter','L’art contemporain, présenté dans six villes à travers le monde.','Voir les expositions','Découvrir la collection','Visite virtuelle'],
+ zh:['展览','馆藏','艺术家','参观','当代艺术，呈现于全球六座城市。','查看展览','探索馆藏','虚拟导览'],
+ ja:['展覧会','コレクション','アーティスト','来館案内','世界6都市で紹介する現代アート。','展覧会を見る','コレクションを見る','バーチャルツアー'],
+ ar:['المعارض','المجموعة','الفنانون','الزيارة','فن معاصر يُعرض في ست مدن حول العالم.','استعرض المعارض','اكتشف المجموعة','جولة افتراضية']
 };
-const KEYS=['ex','co','ar','vi','tag','cta','cta2'];
+const KEYS=['ex','co','ar','vi','tag','cta','cta2','to'];
 
 /* ---------- generative artworks (SVG) ---------- */
 let uid=0;
@@ -527,13 +575,14 @@ drawLocs();setInterval(drawLocs,30000);
 
 /* ---------- dialog ---------- */
 const dlg=$('#dlg');
-$('#grid').addEventListener('click',e=>{
- const b=e.target.closest('.work');if(!b)return;const w=works.find(x=>x.id===+b.dataset.id);
+function openWork(w){
+ if(!w||dlg.open)return;
  $('#dA').innerHTML=art(w.st,w.p,w.seed);$('#dT').textContent=w.t;$('#dB').textContent=w.a+', '+w.y;
  $('#dD').innerHTML=[['Medium',w.m],['Dimensions',w.s],['Category',w.c],['Location',w.city],['Price',w.pr==='Sold'?'Sold':'Price on request']].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
  $('#dO').textContent='';$('#dF').hidden=w.pr==='Sold';
  dlg.showModal();
-});
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.work');if(b)openWork(works.find(x=>x.id===+b.dataset.id))});
 $('#dX').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('#dF').addEventListener('submit',e=>{e.preventDefault();$('#dO').textContent='Thank you. A specialist will be in touch. (Front-end demo: connect an enquiry service to deliver this.)';e.target.reset()});
@@ -553,72 +602,161 @@ function setLang(l){
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
 try{const l=localStorage.getItem('ag-lang');if(l&&T[l])setLang(l)}catch(e){}
 
-/* ---------- 3D hero ---------- */
-function hero(){
- const cv=$('#gl');if(!window.THREE)return;
- let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
- const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0b0b0f,12,26);
- const cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(0,.2,12);
+/* ---------- cursor + 3D tilt ---------- */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+let canLab='';
+const cur=$('#cur');
+if(fine){
+ let cx=-100,cy=-100,px=-100,py=-100,tf=null;
+ document.addEventListener('pointermove',e=>{
+  cx=e.clientX;cy=e.clientY;const t=e.target;
+  const lab=t.closest('.work,.ex')?'View':t.closest('#gl,#rm')?canLab:'';
+  cur.classList.toggle('big',!!lab);if(lab)cur.firstChild.textContent=lab;
+  const f=still?null:t.closest('.work .frame,.ex .frame,.feat .frame');
+  if(tf&&tf!==f){tf.style.transform='';tf.classList.remove('on')}
+  tf=f;if(!f)return;
+  const r=f.getBoundingClientRect(),x=(cx-r.left)/r.width,y=(cy-r.top)/r.height,k=f.parentElement.classList.contains('feat')?.5:1;
+  f.classList.add('on');f.style.transform=`perspective(900px) rotateX(${((.5-y)*14*k).toFixed(2)}deg) rotateY(${((x-.5)*18*k).toFixed(2)}deg) translateZ(24px)`;
+  f.style.setProperty('--gx',(x*100).toFixed(1)+'%');f.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+ },{passive:true});
+ document.addEventListener('pointerleave',()=>{cx=cy=-100});
+ const mv=()=>{px+=(cx-px)*(still?1:.22);py+=(cy-py)*(still?1:.22);cur.style.transform=`translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`;requestAnimationFrame(mv)};mv();
+}
 
- // studio environment for reflections
+/* ---------- shared 3D helpers ---------- */
+const HAS3D=!!window.THREE;
+const loader=HAS3D?new THREE.TextureLoader():null,ray=HAS3D?new THREE.Raycaster():null;
+function makeRenderer(cv){if(!HAS3D)return null;try{const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;return r}catch(e){return null}}
+function makeEnv(r){
  const pm=new THREE.PMREMGenerator(r),es=new THREE.Scene();es.background=new THREE.Color(0x0c0c10);
  const panel=(w,h,c,k,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
  panel(12,3,0xffffff,5,0,9,2);panel(3,10,0xffffff,3,-9,0,3);panel(3,10,0x2a4bff,4,9,1,-3);panel(14,2,0xffe8d0,1.5,0,-8,4);panel(4,4,0xffffff,2,2,3,10);
- sc.environment=pm.fromScene(es,.03).texture;
+ const t=pm.fromScene(es,.03).texture;pm.dispose();return t;
+}
+function texFor(w,cb){const t=loader.load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(w.st,w.p,w.seed)),cb);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function setArt(g,w,cb){g.userData.w=w;const m=g.userData.pic.material;if(m.map)m.map.dispose();m.map=texFor(w,cb);m.needsUpdate=true}
+function framed(w,basic,cb){
+ const g=new THREE.Group();
+ const back=new THREE.Mesh(new THREE.BoxGeometry(1.36,1.66,.06),new THREE.MeshStandardMaterial({color:0x111114,roughness:.4,metalness:.3}));
+ const mat=new THREE.Mesh(new THREE.PlaneGeometry(1.24,1.54),basic?new THREE.MeshBasicMaterial({color:0xf4f2ee}):new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9}));mat.position.z=.031;
+ const pic=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.3),basic?new THREE.MeshBasicMaterial({color:0xffffff}):new THREE.MeshStandardMaterial({roughness:.7}));pic.position.z=.033;
+ g.add(back,mat,pic);g.userData.pic=pic;if(w)setArt(g,w,cb);return g;
+}
+function hit(e,cv,cam,objs){
+ const b=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),cam);
+ const h=ray.intersectObjects(objs,true)[0];let o=h&&h.object;while(o&&!o.userData.w)o=o.parent;return o||null;
+}
+function drag(cv,onMove,onTap,onEnd){
+ let d=null,moved=0;
+ cv.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY};moved=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ cv.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;moved+=Math.abs(dx)+Math.abs(dy);d={x:e.clientX,y:e.clientY};onMove(dx,dy)});
+ cv.addEventListener('pointerup',e=>{if(d){if(moved<6)onTap(e);else if(onEnd)onEnd()}d=null});
+ cv.addEventListener('pointercancel',()=>{d=null});
+}
+function runLoop(cv,frame){
+ let vis=false,last=performance.now();
+ const tick=now=>{if(!vis)return;frame(Math.min(now-last,50)/1000);last=now;requestAnimationFrame(tick)};
+ const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=performance.now();requestAnimationFrame(tick)}vis=v});io.observe(cv);
+}
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,96,0,128,128,128);g.addColorStop(0,'rgba(255,243,224,.95)');g.addColorStop(.45,'rgba(255,238,212,.4)');g.addColorStop(1,'rgba(255,238,212,0)');x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
+const shuffled=n=>[...works].sort(()=>Math.random()-.5).slice(0,n);
 
- const world=new THREE.Group();sc.add(world);
+/* ---------- 3D hero ---------- */
+function hero(){
+ const cv=$('#gl'),r=makeRenderer(cv);if(!r)return;
+ const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0b0b0f,12,26);sc.environment=makeEnv(r);
+ const cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(0,.2,12);
+ const world=new THREE.Group(),spinG=new THREE.Group();sc.add(world);world.add(spinG);
  const core=new THREE.Mesh(new THREE.TorusKnotGeometry(1.45,.44,360,64,2,3),new THREE.MeshPhysicalMaterial({color:0xe9e9ee,metalness:1,roughness:.12,clearcoat:1,clearcoatRoughness:.08}));
- world.add(core);
- const sph=(rad,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(rad,64,48),mat);m.position.set(x,y,z);m.userData.base=y;world.add(m);return m};
+ spinG.add(core);
+ const sph=(rad,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(rad,64,48),mat);m.position.set(x,y,z);m.userData.base=y;spinG.add(m);return m};
  const balls=[
   sph(.62,new THREE.MeshPhysicalMaterial({color:0x1a37e6,roughness:.28,clearcoat:.6}),2.7,1.75,-.6),
   sph(.48,new THREE.MeshStandardMaterial({color:0xf2efe9,roughness:.55}),-2.75,-1.55,.9),
   sph(.22,new THREE.MeshStandardMaterial({color:0xd9b26f,metalness:1,roughness:.22}),-1.9,2.1,.4),
   sph(.16,new THREE.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.05}),2.2,-2,1.2)
  ];
- const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.18,96),new THREE.MeshStandardMaterial({color:0xf3f1ec,roughness:.4}));plinth.position.y=-2.75;world.add(plinth);
- const ring=new THREE.Mesh(new THREE.TorusGeometry(3.5,.012,8,200),new THREE.MeshBasicMaterial({color:0x8c9dff,transparent:true,opacity:.5}));ring.rotation.x=Math.PI/2.15;world.add(ring);
-
- // floating framed artworks
- const orbit=new THREE.Group();world.add(orbit);
- const loader=new THREE.TextureLoader(),frames=[];
- const picks=[...works].sort(()=>Math.random()-.5).filter(w=>w.st!=='form').slice(0,6);
- picks.forEach((w,i)=>{
-  const g=new THREE.Group(),a=i/picks.length*Math.PI*2,rad=4.4;
-  const back=new THREE.Mesh(new THREE.BoxGeometry(1.36,1.66,.06),new THREE.MeshStandardMaterial({color:0x111114,roughness:.4,metalness:.3}));
-  const mat=new THREE.Mesh(new THREE.PlaneGeometry(1.24,1.54),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9}));mat.position.z=.031;
-  const tex=loader.load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(w.st,w.p,w.seed)),()=>{if(still)draw()});tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
-  const pic=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.3),new THREE.MeshStandardMaterial({map:tex,roughness:.7}));pic.position.z=.033;
-  g.add(back,mat,pic);g.userData={a,rad,y:Math.sin(i*1.9)*1.5};orbit.add(g);frames.push(g);
+ const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.18,96),new THREE.MeshStandardMaterial({color:0xf3f1ec,roughness:.4}));plinth.position.y=-2.75;spinG.add(plinth);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(3.5,.012,8,200),new THREE.MeshBasicMaterial({color:0x8c9dff,transparent:true,opacity:.5}));ring.rotation.x=Math.PI/2.15;spinG.add(ring);
+ const orbit=new THREE.Group();spinG.add(orbit);
+ const frames=shuffled(12).filter(w=>w.st!=='form').slice(0,6).map((w,i,arr)=>{
+  const g=framed(w,false);g.userData.a=i/arr.length*Math.PI*2;g.userData.y=Math.sin(i*1.9)*1.5;orbit.add(g);return g;
  });
-
  sc.add(new THREE.AmbientLight(0xffffff,.25));
  const key=new THREE.SpotLight(0xffffff,2.2,40,.5,.6);key.position.set(5,9,8);sc.add(key);
  const rim=new THREE.DirectionalLight(0x5b72ff,1.4);rim.position.set(-6,2,-6);sc.add(rim);
 
- let tx=0,ty=0,mx=0,my=0,t=0,vis=true,last=performance.now();
+ let tx=0,ty=0,mx=0,my=0,t=0,spin=0,sv=still?0:.004,hov=null;
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
+ drag(cv,dx=>{sv=dx*.006},e=>{const f=hit(e,cv,cam,frames);if(f)openWork(f.userData.w)});
+ cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hov=hit(e,cv,cam,frames);canLab=hov?'View':'Drag';cv.style.cursor=hov?'pointer':'grab'});
+ cv.addEventListener('pointerleave',()=>{hov=null});
  function size(){
   const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   const wide=w>900;world.position.set(wide?2.9:0,wide?.45:w<520?2.5:2,0);world.scale.setScalar(wide?.8:w<520?.46:.6);
  }
- function place(){
-  frames.forEach(f=>{const u=f.userData,a=u.a+t*.12;f.position.set(Math.cos(a)*u.rad,u.y+Math.sin(t*.6+u.a)*.18,Math.sin(a)*u.rad);f.lookAt(cam.position.x-world.position.x,f.position.y,cam.position.z);});
-  core.rotation.set(t*.18,t*.27,0);
-  balls.forEach((b,i)=>b.position.y=b.userData.base+Math.sin(t*.8+i*1.7)*.16);
-  ring.rotation.z=t*.05;
+ function draw(){
+  const sp=Math.min(1,scrollY/innerHeight);
+  mx+=(tx-mx)*.04;my+=(ty-my)*.04;spin+=sv;sv+=((still?0:.004)-sv)*.03;
+  cam.position.set(mx*1.4,.2-my*.8,12+sp*5);cam.lookAt(world.position.x*.6,world.position.y*.5,0);
+  spinG.rotation.set(sp*.4,spin,0);
+  frames.forEach(f=>{const u=f.userData,a=u.a+t*.12;f.position.set(Math.cos(a)*4.4,u.y+Math.sin(t*.6+u.a)*.18,Math.sin(a)*4.4);f.lookAt(cam.position);const k=f===hov?1.2:1;f.scale.setScalar(f.scale.x+(k-f.scale.x)*.15)});
+  core.rotation.set(t*.18,t*.27,0);balls.forEach((b,i)=>b.position.y=b.userData.base+Math.sin(t*.8+i*1.7)*.16);ring.rotation.z=t*.05;
+  r.render(sc,cam);
  }
- function draw(){mx+=(tx-mx)*.04;my+=(ty-my)*.04;cam.position.x=mx*1.4;cam.position.y=.2-my*.8;cam.lookAt(world.position.x*.6,world.position.y*.5,0);place();r.render(sc,cam)}
- function loop(now){if(!vis)return;t+=Math.min(now-last,50)/1000;last=now;draw();requestAnimationFrame(loop)}
- const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);
- size();
- if(still){t=2;draw();return}
- const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;last=performance.now();requestAnimationFrame(loop)}vis=v});io.observe(cv);
- requestAnimationFrame(loop);
+ const ro=new ResizeObserver(()=>{size();draw()});ro.observe(cv);size();
+ runLoop(cv,dt=>{if(!still)t+=dt;draw()});
+}
+
+/* ---------- 3D virtual room ---------- */
+function room(){
+ const cv=$('#rm'),r=makeRenderer(cv);if(!r)return;
+ const sc=new THREE.Scene();sc.background=new THREE.Color(0x0e0e11);sc.environment=makeEnv(r);
+ const cam=new THREE.PerspectiveCamera(62,1,.05,60);cam.position.set(0,1.65,0);cam.rotation.order='YXZ';
+ const N=10,RAD=6.5,H=4.4,step=Math.PI*2/N,side=2*RAD*Math.tan(Math.PI/N);
+ const wallM=new THREE.MeshStandardMaterial({color:0xb9b4ab,roughness:.95});r.toneMappingExposure=.95;
+ const glowM=new THREE.MeshBasicMaterial({map:glowTex(),transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false});
+ const beamM=new THREE.MeshBasicMaterial({color:0xfff3e0,transparent:true,opacity:.035,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+ const baseM=new THREE.MeshStandardMaterial({color:0x1c1c20,roughness:.6});
+ const arts=[];
+ for(let i=0;i<N;i++){
+  const a=i*step,g=new THREE.Group();g.position.set(-Math.sin(a)*RAD,0,-Math.cos(a)*RAD);g.rotation.y=a;sc.add(g);
+  const wl=new THREE.Mesh(new THREE.PlaneGeometry(side+.02,H),wallM);wl.position.y=H/2;g.add(wl);
+  const bs=new THREE.Mesh(new THREE.PlaneGeometry(side+.02,.14),baseM);bs.position.set(0,.07,.01);g.add(bs);
+  const gl=new THREE.Mesh(new THREE.PlaneGeometry(3.1,3.5),glowM);gl.position.set(0,2.05,.015);g.add(gl);
+  const bm=new THREE.Mesh(new THREE.ConeGeometry(1.15,3.1,32,1,true),beamM);bm.position.set(0,3.05,.7);bm.rotation.x=.33;g.add(bm);
+  const f=framed(null,true);f.position.set(0,1.8,.05);f.scale.setScalar(1.3);f.userData.i=i;g.add(f);arts.push(f);
+ }
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(RAD+2,64),new THREE.MeshStandardMaterial({color:0x2b2926,roughness:.22,metalness:.1}));fl.rotation.x=-Math.PI/2;sc.add(fl);
+ const ce=new THREE.Mesh(new THREE.CircleGeometry(RAD+2,64),new THREE.MeshBasicMaterial({color:0x0c0c0e}));ce.rotation.x=Math.PI/2;ce.position.y=H;sc.add(ce);
+ [RAD-1.3,RAD-2.6].forEach(rr=>{const t=new THREE.Mesh(new THREE.TorusGeometry(rr,.025,8,160),new THREE.MeshBasicMaterial({color:0xffffff}));t.rotation.x=Math.PI/2;t.position.y=H-.04;sc.add(t)});
+ sc.add(new THREE.AmbientLight(0xffffff,.16),new THREE.HemisphereLight(0xffffff,0x1a1816,.22));
+ const pl=new THREE.PointLight(0xfff1dc,.55,22);pl.position.set(0,H-.3,0);sc.add(pl);
+
+ let yaw=0,yawT=0,pit=-.03,pitT=-.03,idle=0,hov=null,shown=-1;
+ const hang=()=>{const ws=shuffled(N);arts.forEach((f,i)=>setArt(f,ws[i]));shown=-1};hang();
+ const idx=()=>((Math.round(yaw/step)%N)+N)%N;
+ const face=i=>{const a=i*step;yawT=a+Math.round((yawT-a)/(Math.PI*2))*Math.PI*2;idle=0};
+ const go=d=>{yawT=(Math.round(yawT/step)+d)*step;idle=0};
+ const tap=f=>{face(f.userData.i);setTimeout(()=>openWork(f.userData.w),still?0:550)};
+ drag(cv,(dx,dy)=>{yawT+=dx*.005;pitT=Math.max(-.3,Math.min(.25,pitT+dy*.003));idle=0},e=>{const f=hit(e,cv,cam,arts);if(f)tap(f)},()=>go(0));
+ cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hov=hit(e,cv,cam,arts);canLab=hov?'View':'Drag';cv.style.cursor=hov?'pointer':''});
+ cv.addEventListener('pointerleave',()=>{hov=null});
+ cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(1);e.preventDefault()}if(e.key==='ArrowRight'){go(-1);e.preventDefault()}if(e.key==='Enter')tap(arts[idx()])});
+ $('#rmP').onclick=()=>go(1);$('#rmN').onclick=()=>go(-1);$('#rmR').onclick=hang;
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?80:62;cam.updateProjectionMatrix()}
+ function draw(dt){
+  if(!still){idle+=dt;if(idle>4)yawT+=dt*.06}
+  const k=still?1:1-Math.exp(-(dt||.016)*5);yaw+=(yawT-yaw)*k;pit+=(pitT-pit)*k;cam.rotation.set(pit,yaw,0);
+  arts.forEach(f=>{const k=(f===hov?1.38:1.3);f.scale.setScalar(f.scale.x+(k-f.scale.x)*.15)});
+  const i=idx();if(i!==shown){shown=i;const w=arts[i].userData.w;$('#rcT').textContent=w.t;$('#rcA').textContent=`${w.a}, ${w.y} · ${w.m}`}
+  r.render(sc,cam);
+ }
+ const ro=new ResizeObserver(()=>{size();draw(0)});ro.observe(cv);size();
+ runLoop(cv,draw);
 }
 try{hero()}catch(e){console.error(e)}
+try{room()}catch(e){console.error(e)}
 }
 </script>
 </body>
